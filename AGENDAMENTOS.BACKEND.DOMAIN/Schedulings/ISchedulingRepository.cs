@@ -1,0 +1,21 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Linq.Expressions;
+using System.Threading.Tasks;
+
+namespace AGENDAMENTOS.BACKEND.DOMAIN.Schedulings
+{
+    public interface ISchedulingRepository
+    {
+
+        Task<Scheduling> AddAsync(Scheduling scheduling);
+        Task<Scheduling?> GetByIdAsync(int id);
+        Task<IEnumerable<Scheduling>> GetByCollaborator(int collaboratorId);
+        Task<IEnumerable<Scheduling>> GetAllAsync();
+        Task UpdateAsync(Scheduling scheduling);
+        Task DeleteAsync(int id);
+        Task<bool> ExistsAsync(Expression<Func<Scheduling, bool>> predicate);
+
+    }
+}

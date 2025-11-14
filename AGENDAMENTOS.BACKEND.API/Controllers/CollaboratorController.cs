@@ -1,0 +1,95 @@
+using Microsoft.AspNetCore.Mvc;
+using AGENDAMENTOS.BACKEND.APPLICATION.UseCases;
+using AGENDAMENTOS.BACKEND.APPLICATION.UseCases.Collaborators;
+using AGENDAMENTOS.BACKEND.DOMAIN.Collaborators;
+using AGENDAMENTOS.BACKEND.APPLICATION.Services;
+
+
+namespace AGENDAMENTOS.BACKEND.API.Controllers
+{
+    [ApiController]
+    [Route("api/v1/[controller]")]
+    public class CollaboratorController : ControllerBase
+    {
+        private readonly ICollaboratorService _service;
+
+        public CollaboratorController(ICollaboratorService service)
+        {
+            _service = service;
+        }
+
+
+        /// <summary>
+        /// Cria um novo colaborador.
+        /// </summary>
+        /// <param name="createCollaboratorDTO">Dados para criar o colaborador.</param>
+        /// <returns>Objeto de resposta do colaborador criado.</returns>
+        [HttpPost]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        public async Task<IActionResult> CreateAsync([FromBody] CreateCollaboratorDTO createCollaboratorDTO)
+        {
+            var collaborator = await _service.CreateAsync(createCollaboratorDTO);
+            return Ok(collaborator);
+        }
+
+        /// <summary>
+        /// Retorna todos os colaboradores.
+        /// </summary>
+        /// <returns>Lista de todos os colaboradores.</returns>
+        [HttpGet]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        public async Task<IActionResult> GetAllAsync()
+        {
+            var collaborator = await _service.GetAllAsync();
+            return Ok(collaborator);
+        }
+
+
+        /// <summary>
+        /// Retorna um colaborador com base no ID fornecido.
+        /// </summary>
+        /// <param name="id">ID do colaborador.</param>
+        /// <returns>Objeto Colaborador (DTO).</returns>
+        [HttpGet("{id:int}")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> GetByIdAsync(int id)
+        {
+            var collaborator = await _service.GetByIdAsync(id);
+            return Ok(collaborator);
+        }
+
+        /// <summary>
+        /// Atualiza um colaborador existente.
+        /// </summary>
+        /// <param name="id">ID do colaborador a ser atualizado.</param>
+        /// <param name="updateCollaborator">Novos dados do colaborador.</param>
+        /// <returns>Resposta sem conteúdo (204 No Content).</returns>
+        [HttpPut("{id:int}")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        public async Task<IActionResult> UpdateAsync(int id, [FromBody] UpdateCollaboratorDTO updateCollaborator)
+        {
+
+            updateCollaborator.Id = id;
+            await _service.UpdateAsync(updateCollaborator);
+            return NoContent();
+        }
+
+        /// <summary>
+        /// Delata um colaborador
+        /// </summary>
+        /// <param name="id">ID do colaborador a ser excluído</param>
+        /// <returns>Resposta sem conteúdo (204 No Content)</returns>
+        [HttpDelete("{id:int}")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> DeleteAsync(int id)
+        {
+            await _service.DeleteAsync(id);
+            return NoContent();
+        }
+    }
+}
