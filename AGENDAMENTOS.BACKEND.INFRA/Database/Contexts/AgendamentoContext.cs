@@ -162,8 +162,8 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Database.Contexts
                     Id = 1,
                     CategoryId = 1,
                     DailyBaseValue = new Money(393.36m),
-                    DayBaseTime = new Percent(15m),
-                    NightlyBasePrice = new Percent(20m),
+                    DayBaseTime = new Percent(0m),
+                    NightlyBasePrice = new Percent(15m),
                     HolidayBasePrice = new Percent(200m),
                     BasePriceHolidayNight = new Percent(220m)
                 },
@@ -173,8 +173,8 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Database.Contexts
                     Id = 2,
                     CategoryId = 2,
                     DailyBaseValue = new Money(367.13m),
-                    DayBaseTime = new Percent(15m),
-                    NightlyBasePrice = new Percent(20m),
+                    DayBaseTime = new Percent(0m),
+                    NightlyBasePrice = new Percent(15m),
                     HolidayBasePrice = new Percent(200m),
                     BasePriceHolidayNight = new Percent(220m)
                 },
@@ -183,8 +183,8 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Database.Contexts
                     Id = 3,
                     CategoryId = 3,
                     DailyBaseValue = new Money(335.66m),
-                    DayBaseTime = new Percent(15m),
-                    NightlyBasePrice = new Percent(20m),
+                    DayBaseTime = new Percent(0m),
+                    NightlyBasePrice = new Percent(15m),
                     HolidayBasePrice = new Percent(200m),
                     BasePriceHolidayNight = new Percent(220m)
                 },
@@ -193,8 +193,8 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Database.Contexts
                     Id = 4,
                     CategoryId = 4,
                     DailyBaseValue = new Money(262.24m),
-                    DayBaseTime = new Percent(15m),
-                    NightlyBasePrice = new Percent(20m),
+                    DayBaseTime = new Percent(0m),
+                    NightlyBasePrice = new Percent(15m),
                     HolidayBasePrice = new Percent(200m),
                     BasePriceHolidayNight = new Percent(220m)
                 },
@@ -203,8 +203,8 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Database.Contexts
                     Id = 5,
                     CategoryId = 5,
                     DailyBaseValue = new Money(236.01m),
-                    DayBaseTime = new Percent(15m),
-                    NightlyBasePrice = new Percent(20m),
+                    DayBaseTime = new Percent(0m),
+                    NightlyBasePrice = new Percent(15m),
                     HolidayBasePrice = new Percent(200m),
                     BasePriceHolidayNight = new Percent(220m)
                 },
@@ -213,8 +213,8 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Database.Contexts
                     Id = 6,
                     CategoryId = 6,
                     DailyBaseValue = new Money(209.79m),
-                    DayBaseTime = new Percent(15m),
-                    NightlyBasePrice = new Percent(20m),
+                    DayBaseTime = new Percent(0m),
+                    NightlyBasePrice = new Percent(15m),
                     HolidayBasePrice = new Percent(200m),
                     BasePriceHolidayNight = new Percent(220m)
                 },
@@ -223,8 +223,8 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Database.Contexts
                     Id = 7,
                     CategoryId = 7,
                     DailyBaseValue = new Money(419.58m),
-                    DayBaseTime = new Percent(15m),
-                    NightlyBasePrice = new Percent(20m),
+                    DayBaseTime = new Percent(0m),
+                    NightlyBasePrice = new Percent(15m),
                     HolidayBasePrice = new Percent(200m),
                     BasePriceHolidayNight = new Percent(220m)
                 },
@@ -233,8 +233,8 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Database.Contexts
                     Id = 8,
                     CategoryId = 8,
                     DailyBaseValue = new Money(472.03m),
-                    DayBaseTime = new Percent(15m),
-                    NightlyBasePrice = new Percent(20m),
+                    DayBaseTime = new Percent(0m),
+                    NightlyBasePrice = new Percent(15m),
                     HolidayBasePrice = new Percent(200m),
                     BasePriceHolidayNight = new Percent(220m)
                 }

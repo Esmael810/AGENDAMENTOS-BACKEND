@@ -105,9 +105,9 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Migrations
                             BasePriceHolidayNight = "220%",
                             CategoryId = 1,
                             DailyBaseValue = "393.36 CVE",
-                            DayBaseTime = "15%",
+                            DayBaseTime = "0%",
                             HolidayBasePrice = "200%",
-                            NightlyBasePrice = "20%"
+                            NightlyBasePrice = "15%"
                         },
                         new
                         {
@@ -115,9 +115,9 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Migrations
                             BasePriceHolidayNight = "220%",
                             CategoryId = 2,
                             DailyBaseValue = "367.13 CVE",
-                            DayBaseTime = "15%",
+                            DayBaseTime = "0%",
                             HolidayBasePrice = "200%",
-                            NightlyBasePrice = "20%"
+                            NightlyBasePrice = "15%"
                         },
                         new
                         {
@@ -125,9 +125,9 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Migrations
                             BasePriceHolidayNight = "220%",
                             CategoryId = 3,
                             DailyBaseValue = "335.66 CVE",
-                            DayBaseTime = "15%",
+                            DayBaseTime = "0%",
                             HolidayBasePrice = "200%",
-                            NightlyBasePrice = "20%"
+                            NightlyBasePrice = "15%"
                         },
                         new
                         {
@@ -135,9 +135,9 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Migrations
                             BasePriceHolidayNight = "220%",
                             CategoryId = 4,
                             DailyBaseValue = "262.24 CVE",
-                            DayBaseTime = "15%",
+                            DayBaseTime = "0%",
                             HolidayBasePrice = "200%",
-                            NightlyBasePrice = "20%"
+                            NightlyBasePrice = "15%"
                         },
                         new
                         {
@@ -145,9 +145,9 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Migrations
                             BasePriceHolidayNight = "220%",
                             CategoryId = 5,
                             DailyBaseValue = "236.01 CVE",
-                            DayBaseTime = "15%",
+                            DayBaseTime = "0%",
                             HolidayBasePrice = "200%",
-                            NightlyBasePrice = "20%"
+                            NightlyBasePrice = "15%"
                         },
                         new
                         {
@@ -155,9 +155,9 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Migrations
                             BasePriceHolidayNight = "220%",
                             CategoryId = 6,
                             DailyBaseValue = "209.79 CVE",
-                            DayBaseTime = "15%",
+                            DayBaseTime = "0%",
                             HolidayBasePrice = "200%",
-                            NightlyBasePrice = "20%"
+                            NightlyBasePrice = "15%"
                         },
                         new
                         {
@@ -165,9 +165,9 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Migrations
                             BasePriceHolidayNight = "220%",
                             CategoryId = 7,
                             DailyBaseValue = "419.58 CVE",
-                            DayBaseTime = "15%",
+                            DayBaseTime = "0%",
                             HolidayBasePrice = "200%",
-                            NightlyBasePrice = "20%"
+                            NightlyBasePrice = "15%"
                         },
                         new
                         {
@@ -175,9 +175,9 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Migrations
                             BasePriceHolidayNight = "220%",
                             CategoryId = 8,
                             DailyBaseValue = "472.03 CVE",
-                            DayBaseTime = "15%",
+                            DayBaseTime = "0%",
                             HolidayBasePrice = "200%",
-                            NightlyBasePrice = "20%"
+                            NightlyBasePrice = "15%"
                         });
                 });
 
