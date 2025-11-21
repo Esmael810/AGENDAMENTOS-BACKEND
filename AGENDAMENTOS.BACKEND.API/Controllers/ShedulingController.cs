@@ -82,9 +82,8 @@ namespace AGENDAMENTOS.BACKEND.API.Controllers
                 throw new BussinessException("Id Inválido.");
             }
             await _schedulingService.CancelAsync(id, isAdmin: true);
-            return Ok("Agendamento cancelado com sucesso.");
+            return Ok($"Agendamento {id} cancelado com sucesso.");
         }
-
 
         /// <summary>
         /// Retorna todos os agendamentos.
@@ -97,8 +96,6 @@ namespace AGENDAMENTOS.BACKEND.API.Controllers
             var schedulings = await _schedulingService.GetAllAsync();
             return Ok(schedulings);
         }
-
-
 
         /// <summary>
         /// Retorna um agendamento com base no ID fornecido.
@@ -133,7 +130,7 @@ namespace AGENDAMENTOS.BACKEND.API.Controllers
         {
             if (id <= 0)
             {
-                throw new BussinessException("Id Invalido");
+                throw new BussinessException($"Id {id} Invalido");
             }
             if (updateSchedulingDTO == null)
             {

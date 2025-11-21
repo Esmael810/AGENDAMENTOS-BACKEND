@@ -19,6 +19,7 @@ namespace AGENDAMENTOS.BACKEND.DOMAIN.Collaborators
         public int Nif { get; set; }
         public int CategoryId { get; set; }
         public Category Category { get; set; } = null!;
+        public int IslandId { get; set; }
         public int MunicipalityId { get; set; }
         public Municipality Municipality { get; set; } = null!;
 

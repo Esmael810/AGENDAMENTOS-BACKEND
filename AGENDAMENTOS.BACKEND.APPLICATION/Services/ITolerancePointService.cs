@@ -18,8 +18,5 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.Services
 
         Task<bool> DeleteAsync(int id);
 
-
-
-
     }
 }

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using AGENDAMENTOS.BACKEND.DOMAIN.Constants;
 
 namespace AGENDAMENTOS.BACKEND.APPLICATION.Helpers
 {
@@ -9,9 +10,9 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.Helpers
     {
         public static readonly List<(TimeSpan Start, TimeSpan End, string Description)> WorkPeriods = new()
         {
-            (new TimeSpan(22, 0, 0), new TimeSpan(0, 0, 0), "Turno Noturno"),
-            (new TimeSpan(0, 0, 0), new TimeSpan(6, 0, 0), "Turno Noturno"),
-            (new TimeSpan(6, 0, 0), new TimeSpan(22, 0, 0), "Turno Diurno")
+            (new TimeSpan(SchedulingConstants.NightShiftStartHour,0, 0), new TimeSpan(SchedulingConstants.NightShiftEndHour,0, 0), "Turno Noturno"),
+
+            (new TimeSpan(SchedulingConstants.NightShiftStartHour, 0, 0), new TimeSpan(SchedulingConstants.NightShiftStartHour, 0, 0), "Turno Diurno")
          };
 
         public static string DetermineShift(DateTime dateTime)

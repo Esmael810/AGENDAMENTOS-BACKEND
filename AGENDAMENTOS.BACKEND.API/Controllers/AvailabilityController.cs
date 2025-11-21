@@ -34,9 +34,7 @@ namespace AGENDAMENTOS.BACKEND.API.Controllers
 
             var result = await _service.CreateAsync(createAvailabilityDTO);
             return Ok(result);
-
         }
-
 
         /// <summary>
         /// Atualiza uma disponibilidade existente.
@@ -126,7 +124,6 @@ namespace AGENDAMENTOS.BACKEND.API.Controllers
                 availability = result
             });
         }
-
         /// <summary>
         /// Cancela uma disponibilidade existente.
         /// (Apenas administradores podem executar esta ação).
@@ -135,9 +132,9 @@ namespace AGENDAMENTOS.BACKEND.API.Controllers
         /// <returns>Objeto de resposta com a mensagem de sucesso e a disponibilidade atualizada.</returns>
         //[Authorize(Roles = "Admin")]
         [HttpPatch("{id:int}/cancel")]
-        [ProducesResponseType(StatusCodes.Status200OK)] 
-        [ProducesResponseType(StatusCodes.Status401Unauthorized)] 
-        [ProducesResponseType(StatusCodes.Status404NotFound)] 
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         public async Task<IActionResult> CancelAvailabilityAsync(int id)
         {

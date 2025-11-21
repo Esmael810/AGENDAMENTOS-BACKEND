@@ -7,6 +7,7 @@ using AGENDAMENTOS.BACKEND.DOMAIN.Repositories;
 using AGENDAMENTOS.BACKEND.DOMAIN.Collaborators;
 using AGENDAMENTOS.BACKEND.DOMAIN.Exceptions;
 using AGENDAMENTOS.BACKEND.APPLICATION.Helpers;
+using AGENDAMENTOS.BACKEND.DOMAIN.Constants;
 
 namespace AGENDAMENTOS.BACKEND.APPLICATION.UseCases.Availabilities
 {
@@ -41,9 +42,9 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.UseCases.Availabilities
 
             var startDateTime = availabilityDTO.Date.Add(availabilityDTO.StartTime);
             
-            if ((startDateTime - DateTime.UtcNow).TotalHours < 48)
+            if ((startDateTime - DateTime.UtcNow).TotalHours < SchedulingConstants.MinimumHoursForCreationScheduling)
             {
-                throw new BussinessException("Disponibilidade deve ser marcada com 48 horas de antecidencia.");
+                throw new BussinessException($"Disponibilidade deve ser marcada com {SchedulingConstants.MinimumHoursForCreationScheduling} horas de antecidencia.");
             }
 
             DateTime endDateTime = availabilityDTO.Date.Add(availabilityDTO.EndTime);
@@ -66,7 +67,7 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.UseCases.Availabilities
                 throw new BussinessException("Duração de Disponnibilidade Invalida.");
             }
 
-            // var description = TurnoHelper.DetermineShift(startDateTime);
+          
             var periodOfTime = DateTime.Today.Add(availabilityDTO.StartTime);
 
             var description = TurnoHelper.DetermineShift(periodOfTime);

@@ -23,17 +23,24 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Configuration
             .HasConversion(v => v.ToString(), v => PercentParser.FromString(v))
             .HasColumnType("text");
 
-            builder.Property(r => r.NightlyBasePrice)
+            builder.Property(r => r.NightlyBaseBonus)
             .HasConversion(v => v.ToString(), v => PercentParser.FromString(v))
             .HasColumnType("text");
 
-            builder.Property(r => r.HolidayBasePrice)
+            builder.Property(r => r.HolidayBaseBonus)
             .HasConversion(v => v.ToString(), v => PercentParser.FromString(v))
             .HasColumnType("text");
 
-            builder.Property(r => r.BasePriceHolidayNight)
+            builder.Property(r => r.BaseBonusHolidayNight)
             .HasConversion(v => v.ToString(), v => PercentParser.FromString(v))
             .HasColumnType("text");
+
+            builder.Property(r => r.WeekendBaseBonus)
+            .HasConversion(v => v.ToString(), v => PercentParser.FromString(v))
+            .HasColumnType("text");
+
+            builder.Property(r => r.ToleranceBaseBonus)
+            .HasConversion(v => v.ToString(), v => PercentParser.FromString(v));
 
         }
     }

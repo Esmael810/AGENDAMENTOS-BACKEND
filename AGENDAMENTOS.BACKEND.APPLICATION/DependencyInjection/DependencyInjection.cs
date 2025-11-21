@@ -11,6 +11,7 @@ using AGENDAMENTOS.BACKEND.APPLICATION.UseCases.Availabilities;
 using AGENDAMENTOS.BACKEND.APPLICATION.UseCases.Categories;
 using AGENDAMENTOS.BACKEND.APPLICATION.UseCases.TolerancePoints;
 using AGENDAMENTOS.BACKEND.APPLICATION.UseCases.Finalizes;
+using AGENDAMENTOS.BACKEND.APPLICATION.UseCases.CalculeteRules;
 //using AGENDAMENTOS.BACKEND.APPLICATION.UseCases.Holidays;
 
 namespace AGENDAMENTOS.BACKEND.APPLICATION.DependencyInjection
@@ -25,6 +26,10 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.DependencyInjection
             services.AddScoped<IAvailabilityService, AvailabilityService>();
             services.AddScoped<ICollaboratorService, CollaboratorService>();
             services.AddScoped<ITolerancePointService, TolerancePointService>();
+            services.AddScoped<IValueCalculatorService, ValueCalculatorService>();
+            services.AddScoped<ICalculateRuleService, CalculateRuleService>();
+            
+
 
             // services.AddScoped<IAuthService, AuthService>();
 
@@ -53,14 +58,12 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.DependencyInjection
 
             services.AddScoped<ValueCalculatorService>();
 
-            //services.AddScoped<ConfirmSchedulingUseCase>();
+           
             services.AddScoped<CancelSchedulingUseCase>();
             services.AddScoped<ConfirmAvailabilityUseCase>();
             services.AddScoped<CancelAvailabilityUseCase>();
 
-            //services.AddScoped<CreateHolidayUseCase>();
-            //services.AddScoped<GetAllHolidayUseCase>();
-
+          
             services.AddScoped<GetAvailablesByDateUSeCase>();
 
             services.AddScoped<CreateTolerancePointUseCase>();
@@ -70,6 +73,13 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.DependencyInjection
             services.AddScoped<GetTolerancePointByIdUseCase>();
 
             services.AddScoped<FinalizeSchedulingUseCase>();
+
+            services.AddScoped<CreateCalculateRuleUseCase>();
+            services.AddScoped<GetAllCalculateRuleUseCase>();
+            services.AddScoped<GetCalculateRuleByIdUseCase>();
+            services.AddScoped<UpdateCalculateRuleUseCase>();
+
+        
 
 
 

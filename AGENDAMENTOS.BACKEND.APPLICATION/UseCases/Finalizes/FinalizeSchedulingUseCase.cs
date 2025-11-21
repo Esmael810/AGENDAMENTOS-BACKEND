@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using AGENDAMENTOS.BACKEND.APPLICATION.Services;
 using AGENDAMENTOS.BACKEND.APPLICATION.UseCases.Schedulings;
+using AGENDAMENTOS.BACKEND.APPLICATION.UseCases.TolerancePoints;
 using AGENDAMENTOS.BACKEND.DOMAIN.Enums;
 using AGENDAMENTOS.BACKEND.DOMAIN.Exceptions;
 using AGENDAMENTOS.BACKEND.DOMAIN.Repositories;
@@ -16,13 +17,15 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.UseCases.Finalizes
         private readonly ISchedulingRepository _schedulingRepository;
         private ICollaboratorsRepository _collaboratorsRepository;
         private readonly ValueCalculatorService _valueCalculatorService;
+        private readonly GetActiveToleancePointUseCase _getActiveToleancePointUseCase;
 
-
-        public FinalizeSchedulingUseCase(ISchedulingRepository schedulingRepository, ICollaboratorsRepository collaboratorsRepository, ValueCalculatorService valueCalculatorService)
+        public FinalizeSchedulingUseCase(ISchedulingRepository schedulingRepository, ICollaboratorsRepository collaboratorsRepository, ValueCalculatorService valueCalculatorService, GetActiveToleancePointUseCase getActiveToleancePointUseCase)
         {
             _schedulingRepository = schedulingRepository;
             _collaboratorsRepository = collaboratorsRepository;
             _valueCalculatorService = valueCalculatorService;
+            _getActiveToleancePointUseCase = getActiveToleancePointUseCase;
+            
         }
 
         public async Task<SchedulingResponseDTO> ExecuteAsync(int schedulingId, bool isAdmin)
@@ -53,7 +56,10 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.UseCases.Finalizes
 
             var municipalityId = collaborator.MunicipalityId;
 
-            var finalValue = await _valueCalculatorService.CalculateAsync(collaborator.Category, hours, scheduling.Start, scheduling.End, municipalityId);
+            var activesTolerance = await _getActiveToleancePointUseCase.ExecuteAsync(scheduling.Start, scheduling.End, collaborator.IslandId, municipalityId);
+
+
+            var finalValue = await _valueCalculatorService.CalculateAsync(collaborator.Category, hours, scheduling.Start, scheduling.End, municipalityId, activesTolerance);
 
             scheduling.UpdateValue(finalValue);
             scheduling.MarkAsCompleted();
@@ -72,7 +78,6 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.UseCases.Finalizes
                 CalculatedValue = finalValue,
                 Status = scheduling.Status,
                 Description = scheduling.Description
-
             };
         }
     }

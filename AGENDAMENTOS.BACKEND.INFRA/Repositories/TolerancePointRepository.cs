@@ -37,7 +37,7 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Repositories
 
         public async Task<IEnumerable<TolerancePoint>> GetActivePeriodAsync(DateTime start, DateTime end, int? islandId = null, int? municipalityId = null)
         {
-            var query = _context.TolerancePoints.Where(tp => tp.Date.Date == start.Date && tp.StartTime <= end.TimeOfDay && tp.EndTime >= start.TimeOfDay);
+            var query = _context.TolerancePoints.Where(tp => tp.Date.Date >= start.Date && tp.Date.Date <= end.Date);
 
 
             /*if (municipalityId.HasValue)
@@ -48,9 +48,12 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Repositories
             {
                 query = query.Where(tp => tp.IslandId == islandId.Value);
             }*/
+            query = query.Where(tp =>
+            (tp.IslandId == null && tp.MunicipalityId == null) ||
+            (municipalityId.HasValue && tp.MunicipalityId == municipalityId.Value) ||
+            (islandId.HasValue && !municipalityId.HasValue && tp.IslandId == islandId.Value));
 
-            query = query.Where(tp => (tp.IslandId == null && tp.MunicipalityId == null) || (municipalityId.HasValue && tp.MunicipalityId == municipalityId.Value) || islandId.HasValue && tp.IslandId == islandId.Value);
-            
+
             return await query.ToListAsync();
         }
 

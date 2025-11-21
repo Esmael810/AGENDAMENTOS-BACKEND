@@ -68,7 +68,7 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("BasePriceHolidayNight")
+                    b.Property<string>("BaseBonusHolidayNight")
                         .IsRequired()
                         .HasColumnType("text");
 
@@ -83,11 +83,19 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<string>("HolidayBasePrice")
+                    b.Property<string>("HolidayBaseBonus")
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<string>("NightlyBasePrice")
+                    b.Property<string>("NightlyBaseBonus")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("ToleranceBaseBonus")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("WeekendBaseBonus")
                         .IsRequired()
                         .HasColumnType("text");
 
@@ -102,82 +110,98 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Migrations
                         new
                         {
                             Id = 1,
-                            BasePriceHolidayNight = "220%",
+                            BaseBonusHolidayNight = "220%",
                             CategoryId = 1,
                             DailyBaseValue = "393.36 CVE",
                             DayBaseTime = "0%",
-                            HolidayBasePrice = "200%",
-                            NightlyBasePrice = "15%"
+                            HolidayBaseBonus = "200%",
+                            NightlyBaseBonus = "15%",
+                            ToleranceBaseBonus = "10%",
+                            WeekendBaseBonus = "5%"
                         },
                         new
                         {
                             Id = 2,
-                            BasePriceHolidayNight = "220%",
+                            BaseBonusHolidayNight = "220%",
                             CategoryId = 2,
                             DailyBaseValue = "367.13 CVE",
                             DayBaseTime = "0%",
-                            HolidayBasePrice = "200%",
-                            NightlyBasePrice = "15%"
+                            HolidayBaseBonus = "200%",
+                            NightlyBaseBonus = "15%",
+                            ToleranceBaseBonus = "10%",
+                            WeekendBaseBonus = "5%"
                         },
                         new
                         {
                             Id = 3,
-                            BasePriceHolidayNight = "220%",
+                            BaseBonusHolidayNight = "220%",
                             CategoryId = 3,
                             DailyBaseValue = "335.66 CVE",
                             DayBaseTime = "0%",
-                            HolidayBasePrice = "200%",
-                            NightlyBasePrice = "15%"
+                            HolidayBaseBonus = "200%",
+                            NightlyBaseBonus = "15%",
+                            ToleranceBaseBonus = "10%",
+                            WeekendBaseBonus = "5%"
                         },
                         new
                         {
                             Id = 4,
-                            BasePriceHolidayNight = "220%",
+                            BaseBonusHolidayNight = "220%",
                             CategoryId = 4,
                             DailyBaseValue = "262.24 CVE",
                             DayBaseTime = "0%",
-                            HolidayBasePrice = "200%",
-                            NightlyBasePrice = "15%"
+                            HolidayBaseBonus = "200%",
+                            NightlyBaseBonus = "15%",
+                            ToleranceBaseBonus = "10%",
+                            WeekendBaseBonus = "5%"
                         },
                         new
                         {
                             Id = 5,
-                            BasePriceHolidayNight = "220%",
+                            BaseBonusHolidayNight = "220%",
                             CategoryId = 5,
                             DailyBaseValue = "236.01 CVE",
                             DayBaseTime = "0%",
-                            HolidayBasePrice = "200%",
-                            NightlyBasePrice = "15%"
+                            HolidayBaseBonus = "200%",
+                            NightlyBaseBonus = "15%",
+                            ToleranceBaseBonus = "10%",
+                            WeekendBaseBonus = "5%"
                         },
                         new
                         {
                             Id = 6,
-                            BasePriceHolidayNight = "220%",
+                            BaseBonusHolidayNight = "220%",
                             CategoryId = 6,
                             DailyBaseValue = "209.79 CVE",
                             DayBaseTime = "0%",
-                            HolidayBasePrice = "200%",
-                            NightlyBasePrice = "15%"
+                            HolidayBaseBonus = "200%",
+                            NightlyBaseBonus = "15%",
+                            ToleranceBaseBonus = "10%",
+                            WeekendBaseBonus = "5%"
                         },
                         new
                         {
                             Id = 7,
-                            BasePriceHolidayNight = "220%",
+                            BaseBonusHolidayNight = "220%",
                             CategoryId = 7,
                             DailyBaseValue = "419.58 CVE",
                             DayBaseTime = "0%",
-                            HolidayBasePrice = "200%",
-                            NightlyBasePrice = "15%"
+                            HolidayBaseBonus = "200%",
+                            NightlyBaseBonus = "15%",
+                            ToleranceBaseBonus = "10%",
+                            WeekendBaseBonus = "5%"
                         },
                         new
                         {
                             Id = 8,
-                            BasePriceHolidayNight = "220%",
+                            BaseBonusHolidayNight = "220%",
                             CategoryId = 8,
                             DailyBaseValue = "472.03 CVE",
                             DayBaseTime = "0%",
-                            HolidayBasePrice = "200%",
-                            NightlyBasePrice = "15%"
+                            HolidayBaseBonus = "200%",
+                            NightlyBaseBonus = "15%",
+                            ToleranceBaseBonus = "10%",
+                            WeekendBaseBonus = "5%"
                         });
                 });
 
@@ -258,6 +282,9 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Migrations
                     b.Property<string>("Email")
                         .IsRequired()
                         .HasColumnType("text");
+
+                    b.Property<int>("IslandId")
+                        .HasColumnType("integer");
 
                     b.Property<int>("MunicipalityId")
                         .HasColumnType("integer");
@@ -1486,10 +1513,10 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Migrations
                         .HasColumnType("text");
 
                     b.Property<DateTime>("End")
-                        .HasColumnType("timestamp with time zone");
+                        .HasColumnType("timestamp without time zone");
 
                     b.Property<DateTime>("Start")
-                        .HasColumnType("timestamp with time zone");
+                        .HasColumnType("timestamp without time zone");
 
                     b.Property<string>("Status")
                         .IsRequired()

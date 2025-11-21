@@ -16,8 +16,10 @@ namespace AGENDAMENTOS.BACKEND.DOMAIN.CalculateRules
 
         public Money DailyBaseValue { get; set; } = new Money(0);
         public Percent DayBaseTime { get; set; } = new Percent(0);
-        public Percent NightlyBasePrice { get; set; } = new Percent(0);
-        public Percent HolidayBasePrice { get; set; } = new Percent(0);
-        public Percent BasePriceHolidayNight { get; set; } = new Percent(0);
+        public Percent NightlyBaseBonus { get; set; } = new Percent(0);
+        public Percent HolidayBaseBonus { get; set; } = new Percent(0);
+        public Percent BaseBonusHolidayNight { get; set; } = new Percent(0);
+        public Percent WeekendBaseBonus { get; set; } = new Percent(0);
+        public Percent ToleranceBaseBonus { get; set; } = new Percent(0);
     }
 }

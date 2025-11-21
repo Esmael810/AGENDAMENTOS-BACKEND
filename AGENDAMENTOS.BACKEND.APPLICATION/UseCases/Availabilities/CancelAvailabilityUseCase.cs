@@ -19,10 +19,10 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.UseCases.Availabilities
 
         public async Task<AvailabilityResponseDTO> ExecuteAsync(int availabilityId, bool isAdmin)
         {
-            if (!isAdmin)
+            /*if (!isAdmin)
             {
                 throw new BussinessException("Apenas administradores podem cancelar");
-            }
+            }*/
 
             var availability = await _availabilityRepository.GetByIdAsync(availabilityId);
 

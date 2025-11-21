@@ -34,8 +34,8 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.Validators.Collaborators
             RuleFor(x => x.Nif)
             .NotEmpty()
             .WithMessage("O Nif do Colaborador é obrigatorio.")
-            .Must(nif => nif.ToString().Length >= 9)
-            .WithMessage("O Nif deve ter no minimo 9 digitos.");
+            .Must(nif => nif.ToString().Length == 9)
+            .WithMessage("O Nif deve ter 9 números.");
 
         }
     }

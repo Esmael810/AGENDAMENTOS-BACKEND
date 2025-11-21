@@ -6,6 +6,8 @@ using AGENDAMENTOS.BACKEND.APPLICATION.Helpers;
 using AGENDAMENTOS.BACKEND.APPLICATION.Services;
 using AGENDAMENTOS.BACKEND.DOMAIN.Availabilities;
 using AGENDAMENTOS.BACKEND.DOMAIN.Collaborators;
+using AGENDAMENTOS.BACKEND.DOMAIN.Constants;
+using AGENDAMENTOS.BACKEND.DOMAIN.Enums;
 using AGENDAMENTOS.BACKEND.DOMAIN.Exceptions;
 using AGENDAMENTOS.BACKEND.DOMAIN.Repositories;
 using AGENDAMENTOS.BACKEND.DOMAIN.Schedulings;
@@ -17,14 +19,14 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.UseCases.Availabilities
         private readonly IAvailabilityRepository _availabilityRepository;
         private readonly ISchedulingRepository _schedulingRepository;
         private readonly ICollaboratorsRepository _collaboratorsRepository;
-        private readonly ValueCalculatorService _valueCalculatorService;
+        //private readonly ValueCalculatorService _valueCalculatorService;
 
-        public ConfirmAvailabilityUseCase(IAvailabilityRepository availabilityRepository, ISchedulingRepository schedulingRepository, ICollaboratorsRepository collaboratorsRepository, ValueCalculatorService valueCalculatorService)
+        public ConfirmAvailabilityUseCase(IAvailabilityRepository availabilityRepository, ISchedulingRepository schedulingRepository, ICollaboratorsRepository collaboratorsRepository /*ValueCalculatorService valueCalculatorService*/)
         {
             _availabilityRepository = availabilityRepository;
             _schedulingRepository = schedulingRepository;
             _collaboratorsRepository = collaboratorsRepository;
-            _valueCalculatorService = valueCalculatorService;
+            //  _valueCalculatorService = valueCalculatorService;
         }
 
         public async Task<AvailabilityResponseDTO> ExecuteAsync(int availabilityId, bool isAdmin)
@@ -33,10 +35,16 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.UseCases.Availabilities
             {
                 throw new UnauthorizedAccessException("Apenas Administradores podem confirmar");
             }
+
             var availability = await _availabilityRepository.GetByIdAsync(availabilityId);
             if (availability == null)
             {
                 throw new DomainNotFoundException<Availability>(availabilityId);
+            }
+
+            if (availability.Status != AvailabilityStatus.PENDENTE)
+            {
+                throw new BussinessException($"A Dispoibilidade já esta com status {availability.Status} e não pode ser confirmada. ");
             }
 
             var collaborator = await _collaboratorsRepository.GetByIdAsync(availability.CollaboratorId);
@@ -49,12 +57,17 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.UseCases.Availabilities
             var localstart = availability.Date.Add(availability.StartTime);
             var localend = availability.Date.Add(availability.EndTime);
 
-            var start = DateTime.SpecifyKind(localstart, DateTimeKind.Utc);
-            var end = DateTime.SpecifyKind(localend, DateTimeKind.Utc);
+            var start = DateTime.SpecifyKind(localstart, DateTimeKind.Unspecified);
+            var end = DateTime.SpecifyKind(localend, DateTimeKind.Unspecified);
 
-            if ((start - DateTime.UtcNow).TotalHours < 24)
+
+            //teste para ver difrenca de horas
+            //Console.WriteLine($"Now UTC: {DateTime.UtcNow}, Start UTC: {start}, Diff: {(start - DateTime.UtcNow).TotalHours}");
+
+
+            if ((start - DateTime.Now).TotalHours < SchedulingConstants.MinimumHoursForCreationScheduling)
             {
-                throw new BussinessException("Só é possivel confirmar agendamento com 24 horas de antecedência.");
+                throw new BussinessException($"Só é possivel confirmar agendamento com {SchedulingConstants.MinimumHoursForCreationScheduling} horas de antecedência.");
             }
 
             bool isCategoryBlockReserved = await _schedulingRepository.ExistsAsync(s =>
@@ -66,8 +79,6 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.UseCases.Availabilities
             {
                 throw new BussinessException("Já existe um agendamento confirmado para esta categoria nesse período.");
             }
-
-
 
             var availabilityDescription = availability.Description;
 
@@ -81,27 +92,13 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.UseCases.Availabilities
                 throw new BussinessException("O colaborador já possui uma reserva nesse turno.");
             }
 
-
-            //var hours = (decimal)(end - start).TotalHours;
-           // var municipalityId = collaborator.MunicipalityId;
-
-            //var value = await _valueCalculatorService.CalculateAsync(collaborator.Category, hours, start, end, municipalityId);
-
             availability.AsUsed();
             await _availabilityRepository.UpdateAsync(availability.Id, availability);
 
             var scheduling = new Scheduling(availability, 0.0m);
 
-          /*  scheduling.SchedulingAvailabilities.Add(new SchedulingAvailability
-            {
-                Scheduling = scheduling,
-                Availability = availability
-            });*/
-
-
-
-            
             await _schedulingRepository.AddAsync(scheduling);
+            
 
             return new AvailabilityResponseDTO
             {

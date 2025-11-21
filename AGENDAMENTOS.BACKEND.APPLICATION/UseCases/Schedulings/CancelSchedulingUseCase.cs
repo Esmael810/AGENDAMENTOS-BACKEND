@@ -12,6 +12,7 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.UseCases.Schedulings
     {
         private readonly ISchedulingRepository _schedulingRepository;
         private readonly IAvailabilityRepository _availabilityRepository;
+        
 
         public CancelSchedulingUseCase(ISchedulingRepository schedulingRepository, IAvailabilityRepository availabilityRepository)
         {

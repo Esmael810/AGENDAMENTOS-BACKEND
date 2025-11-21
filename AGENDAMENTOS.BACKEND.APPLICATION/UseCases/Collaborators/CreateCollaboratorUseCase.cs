@@ -18,13 +18,9 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.UseCases
             _collaboratorRepository = collaboratorsRepository;
             _categoryRepository = categoryRepository;
         }
-        /// <summary>
-        /// Cria um novo colaborador.
-        /// </summary>
+
         public async Task<CollaboratorResponseDTO> ExecuteAsync(CreateCollaboratorDTO collaboratorDTO)
         {
-        
-
             var category = await _categoryRepository.GetByIdAsync(collaboratorDTO.CategoryId);
             if (category == null)
             {

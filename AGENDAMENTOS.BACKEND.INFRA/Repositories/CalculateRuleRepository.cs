@@ -21,5 +21,31 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Repositories
             return await _context.CalculateRules
             .FirstOrDefaultAsync(r => r.CategoryId == categoryId);
         }
+
+        public async Task<IEnumerable<CalculateRule>> GetAllAsync()
+        {
+            return await _context.CalculateRules.ToListAsync();
+        }
+
+        public async Task<CalculateRule> AddAsync(CalculateRule calculateRule)
+        {
+            await _context.CalculateRules.AddAsync(calculateRule);
+            await _context.SaveChangesAsync();
+            return calculateRule;
+        }
+
+        public async Task UpdateAsync(CalculateRule calculateRule)
+        {
+            _context.CalculateRules.Update(calculateRule);
+            await _context.SaveChangesAsync();
+        }
+        public async Task<CalculateRule?> GetCalculateRuleByIdAsync(int id)
+        {
+            return await _context.CalculateRules
+            .FirstOrDefaultAsync(r => r.Id == id);
+        }
+
+
+
     }
 }

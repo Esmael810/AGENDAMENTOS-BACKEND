@@ -23,9 +23,8 @@ namespace AGENDAMENTOS.BACKEND.DOMAIN.Schedulings
         public int CollaboratorId { get; private set; }
         public Collaborator Collaborator { get; private set; } = null!;
 
-        public string Description { get; private set; } = string.Empty;
-        //public int AvailabilityId { get; set; }
-        // public Availability Availability { get; set; } = null!;
+        public string Description { get; set; } = string.Empty;
+       
         public ICollection<SchedulingAvailability> SchedulingAvailabilities { get; private set; } = new List<SchedulingAvailability>();
 
         protected Scheduling() { }
@@ -46,48 +45,46 @@ namespace AGENDAMENTOS.BACKEND.DOMAIN.Schedulings
             Start = availability.Date.Add(availability.StartTime);
             End = availability.Date.Add(availability.EndTime);
             CalculatedValue = calculatedValue;
-
+            Status = SchedulingsStatus.CONFIRMADO;
             Description = availability.Description;
 
             SchedulingAvailabilities.Add(new SchedulingAvailability
             {
                 Scheduling = this,
-                Availability = availability
+                Availability = availability,
+                AvailabilityId = availability.Id
             });
         }
 
-        public Scheduling(int collaboratorId, DateTime start, DateTime end, decimal calculatedValue)
+        public Scheduling(int collaboratorId, DateTime start, DateTime end, decimal calculatedValue, string description, List<Availability> availabilities)
         {
-            if (calculatedValue <= 0)
-            {
-                throw new ArgumentException("O valor calculado deve ser maior que zero.");
-            }
 
+            if (availabilities == null || !availabilities.Any())
+            {
+                throw new BussinessException("Uma lista de disponibilidades confirmadas e necessária para criaar uma agendamento.");
+            }
             CollaboratorId = collaboratorId;
             Start = start;
             End = end;
+            Description = description;
             CalculatedValue = calculatedValue;
+            Status = SchedulingsStatus.CONFIRMADO;
+
+            foreach (var availability in availabilities)
+            {
+                if (availability.Status != AvailabilityStatus.CONFIRMADO)
+                {
+                    throw new BussinessException($"A disponibilidade {availability.Id} deve estar confirmada para ser incluida no Agendamento");
+                }
+                SchedulingAvailabilities.Add(new SchedulingAvailability
+                {
+                    Scheduling = this,
+                    Availability = availability,
+                    AvailabilityId = availability.Id
+                });
+            }
         }
 
-
-
-        /* public void Confirm(IEnumerable<Availability> availabilities, bool isAdmin)
-         {
-             if (!isAdmin)
-             {
-                 throw new UnauthorizedAccessException("Apenas o administrador");
-             }
-             if (Status == SchedulingsStatus.Cancelado)
-             {
-                 throw new InvalidOperationException("Não é possivel confirmar um agendamento que ja foi cancelado.");
-             }
-             foreach (var availability in availabilities)
-             {
-                 availability.AsUsed();
-             }
-             Status = SchedulingsStatus.Confirmado;
-             // UpdateDate = DateTime.UtcNow;
-         }*/
 
         public void Cancel(IEnumerable<Availability> availabilities, bool isAdmin)
         {
@@ -108,9 +105,16 @@ namespace AGENDAMENTOS.BACKEND.DOMAIN.Schedulings
             //UpdateDate = DateTime.UtcNow;
         }
 
-        public void Update(DateTime newStart)
+        public void Update(DateTime newStart, DateTime newEnd, int newCollaboratorId, decimal recalculatedValue)
         {
+            if (newEnd <= newStart)
+            {
+                throw new BussinessException("A hora de fim deve ser posterior à hora de inicio.");
+            }
+            CollaboratorId = newCollaboratorId;
             Start = newStart;
+            End = newEnd;
+            CalculatedValue = recalculatedValue;
             UpdateDate = DateTime.Now;
         }
 
@@ -128,7 +132,6 @@ namespace AGENDAMENTOS.BACKEND.DOMAIN.Schedulings
             CalculatedValue = finalValue;
             UpdateDate = DateTime.UtcNow;
         }
-
         public void MarkAsCompleted()
         {
             if (Status == SchedulingsStatus.CANCELADO)
@@ -143,7 +146,6 @@ namespace AGENDAMENTOS.BACKEND.DOMAIN.Schedulings
 
             Status = SchedulingsStatus.CONCLUIDO;
             UpdateDate = DateTime.UtcNow;
-
 
         }
 

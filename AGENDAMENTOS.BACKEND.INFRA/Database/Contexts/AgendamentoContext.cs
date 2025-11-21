@@ -34,7 +34,7 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Database.Contexts
         public DbSet<Island> Islands { get; set; }
         public DbSet<Municipality> Municipalities { get; set; }
         public DbSet<CalculateRule> CalculateRules { get; set; }
-        public DbSet<TolerancePoint> TolerancePoints{ get; set; }
+        public DbSet<TolerancePoint> TolerancePoints { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -45,6 +45,30 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Database.Contexts
                 foreach (var property in entityType.GetProperties()
                     .Where(p => p.ClrType == typeof(DateTime) || p.ClrType == typeof(DateTime?)))
                 {
+                    bool shouldBeUnspecified =
+                    (entityType.ClrType == typeof(AGENDAMENTOS.BACKEND.DOMAIN.Schedulings.Scheduling) && (property.Name == "Start" || property.Name == "End")) ||
+                    (entityType.ClrType == typeof(AGENDAMENTOS.BACKEND.DOMAIN.Availabilities.Availability) && property.Name == "Date");
+
+                    if (shouldBeUnspecified)
+                    {
+
+                        if (property.Name == "Date")
+                        {
+                            property.SetColumnType("date");
+                        }
+                        else
+                        {
+                            property.SetColumnType("timestamp without time zone");
+                        }
+                        property.SetValueConverter(new ValueConverter<DateTime, DateTime>(
+
+                      v => DateTime.SpecifyKind(v, DateTimeKind.Unspecified),
+
+                      v => DateTime.SpecifyKind(v, DateTimeKind.Unspecified)
+                    ));
+
+                        continue;
+                    }
                     property.SetValueConverter(new ValueConverter<DateTime, DateTime>(
                         v => v.Kind == DateTimeKind.Utc ? v : DateTime.SpecifyKind(v, DateTimeKind.Utc),
                         v => DateTime.SpecifyKind(v, DateTimeKind.Utc)
@@ -98,6 +122,7 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Database.Contexts
             .WithMany(a => a.SchedulingAvailabilities)
             .HasForeignKey(sa => sa.AvailabilityId)
             .OnDelete(DeleteBehavior.Restrict);
+
 
             modelBuilder.Entity<Scheduling>()
             .Property(s => s.Status)
@@ -163,9 +188,11 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Database.Contexts
                     CategoryId = 1,
                     DailyBaseValue = new Money(393.36m),
                     DayBaseTime = new Percent(0m),
-                    NightlyBasePrice = new Percent(15m),
-                    HolidayBasePrice = new Percent(200m),
-                    BasePriceHolidayNight = new Percent(220m)
+                    NightlyBaseBonus = new Percent(15m),
+                    HolidayBaseBonus = new Percent(200m),
+                    BaseBonusHolidayNight = new Percent(220m),
+                    WeekendBaseBonus = new Percent(5m),
+                    ToleranceBaseBonus = new Percent(10)
                 },
 
                 new CalculateRule
@@ -174,9 +201,12 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Database.Contexts
                     CategoryId = 2,
                     DailyBaseValue = new Money(367.13m),
                     DayBaseTime = new Percent(0m),
-                    NightlyBasePrice = new Percent(15m),
-                    HolidayBasePrice = new Percent(200m),
-                    BasePriceHolidayNight = new Percent(220m)
+                    NightlyBaseBonus = new Percent(15m),
+                    HolidayBaseBonus = new Percent(200m),
+                    BaseBonusHolidayNight = new Percent(220m),
+                    WeekendBaseBonus = new Percent(5m),
+                    ToleranceBaseBonus = new Percent(10)
+
                 },
                 new CalculateRule
                 {
@@ -184,9 +214,11 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Database.Contexts
                     CategoryId = 3,
                     DailyBaseValue = new Money(335.66m),
                     DayBaseTime = new Percent(0m),
-                    NightlyBasePrice = new Percent(15m),
-                    HolidayBasePrice = new Percent(200m),
-                    BasePriceHolidayNight = new Percent(220m)
+                    NightlyBaseBonus = new Percent(15m),
+                    HolidayBaseBonus = new Percent(200m),
+                    BaseBonusHolidayNight = new Percent(220m),
+                    WeekendBaseBonus = new Percent(5m),
+                    ToleranceBaseBonus = new Percent(10)
                 },
                 new CalculateRule
                 {
@@ -194,9 +226,11 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Database.Contexts
                     CategoryId = 4,
                     DailyBaseValue = new Money(262.24m),
                     DayBaseTime = new Percent(0m),
-                    NightlyBasePrice = new Percent(15m),
-                    HolidayBasePrice = new Percent(200m),
-                    BasePriceHolidayNight = new Percent(220m)
+                    NightlyBaseBonus = new Percent(15m),
+                    HolidayBaseBonus = new Percent(200m),
+                    BaseBonusHolidayNight = new Percent(220m),
+                    WeekendBaseBonus = new Percent(5m),
+                    ToleranceBaseBonus = new Percent(10)
                 },
                 new CalculateRule
                 {
@@ -204,9 +238,11 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Database.Contexts
                     CategoryId = 5,
                     DailyBaseValue = new Money(236.01m),
                     DayBaseTime = new Percent(0m),
-                    NightlyBasePrice = new Percent(15m),
-                    HolidayBasePrice = new Percent(200m),
-                    BasePriceHolidayNight = new Percent(220m)
+                    NightlyBaseBonus = new Percent(15m),
+                    HolidayBaseBonus = new Percent(200m),
+                    BaseBonusHolidayNight = new Percent(220m),
+                    WeekendBaseBonus = new Percent(5m),
+                    ToleranceBaseBonus = new Percent(10)
                 },
                 new CalculateRule
                 {
@@ -214,9 +250,11 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Database.Contexts
                     CategoryId = 6,
                     DailyBaseValue = new Money(209.79m),
                     DayBaseTime = new Percent(0m),
-                    NightlyBasePrice = new Percent(15m),
-                    HolidayBasePrice = new Percent(200m),
-                    BasePriceHolidayNight = new Percent(220m)
+                    NightlyBaseBonus = new Percent(15m),
+                    HolidayBaseBonus = new Percent(200m),
+                    BaseBonusHolidayNight = new Percent(220m),
+                    WeekendBaseBonus = new Percent(5m),
+                    ToleranceBaseBonus = new Percent(10)
                 },
                 new CalculateRule
                 {
@@ -224,9 +262,11 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Database.Contexts
                     CategoryId = 7,
                     DailyBaseValue = new Money(419.58m),
                     DayBaseTime = new Percent(0m),
-                    NightlyBasePrice = new Percent(15m),
-                    HolidayBasePrice = new Percent(200m),
-                    BasePriceHolidayNight = new Percent(220m)
+                    NightlyBaseBonus = new Percent(15m),
+                    HolidayBaseBonus = new Percent(200m),
+                    BaseBonusHolidayNight = new Percent(220m),
+                    WeekendBaseBonus = new Percent(5m),
+                    ToleranceBaseBonus = new Percent(10)
                 },
                 new CalculateRule
                 {
@@ -234,9 +274,11 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Database.Contexts
                     CategoryId = 8,
                     DailyBaseValue = new Money(472.03m),
                     DayBaseTime = new Percent(0m),
-                    NightlyBasePrice = new Percent(15m),
-                    HolidayBasePrice = new Percent(200m),
-                    BasePriceHolidayNight = new Percent(220m)
+                    NightlyBaseBonus = new Percent(15m),
+                    HolidayBaseBonus = new Percent(200m),
+                    BaseBonusHolidayNight = new Percent(220m),
+                    WeekendBaseBonus = new Percent(5m),
+                    ToleranceBaseBonus = new Percent(10)
                 }
 
             );
