@@ -10,11 +10,14 @@ namespace AGENDAMENTOS.BACKEND.DOMAIN.Repositories
     {
         Task<Collaborator> AddAsync(Collaborator collaborator);
         Task<IEnumerable<Collaborator>> GetAllAsync();
-
         Task<Collaborator?> GetByIdAsync(int id);
         Task UpdateAsync(Collaborator collaborator);
         Task DeleteAsync(int id);
-        
+        Task<Collaborator?> GetByIdentificationCodeAsync(string code);
+        Task<bool> IsIdentificationCodeUniqueAsync(string code);
+        //Task UpdateIdentificationCodeAsync(int collaboratorId, string newcode);
+
+
     }
 
 }

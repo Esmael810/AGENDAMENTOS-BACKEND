@@ -3,6 +3,8 @@ using AGENDAMENTOS.BACKEND.APPLICATION.UseCases;
 using AGENDAMENTOS.BACKEND.APPLICATION.UseCases.Collaborators;
 using AGENDAMENTOS.BACKEND.DOMAIN.Collaborators;
 using AGENDAMENTOS.BACKEND.APPLICATION.Services;
+using Microsoft.AspNetCore.Authorization;
+using System.Security.Claims;
 
 
 namespace AGENDAMENTOS.BACKEND.API.Controllers
@@ -17,7 +19,6 @@ namespace AGENDAMENTOS.BACKEND.API.Controllers
         {
             _service = service;
         }
-
 
         /// <summary>
         /// Cria um novo colaborador.
@@ -44,7 +45,6 @@ namespace AGENDAMENTOS.BACKEND.API.Controllers
             var collaborator = await _service.GetAllAsync();
             return Ok(collaborator);
         }
-
 
         /// <summary>
         /// Retorna um colaborador com base no ID fornecido.
@@ -91,5 +91,54 @@ namespace AGENDAMENTOS.BACKEND.API.Controllers
             await _service.DeleteAsync(id);
             return NoContent();
         }
+
+        /// <summary>
+        /// Identifica um colaborador com base no codigo Alfanumerico.
+        /// </summary>
+        [HttpPost("identify")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        public async Task<IActionResult> Identify([FromBody] IdentifyCollaboratorRequest request)
+        {
+            var response = await _service.IdentifyAsync(request);
+            return Ok(response);
+        }
+        /// <summary>
+        /// Altera o código de identificação de um colaborador.
+        /// </summary>
+       // [Authorize]
+        [HttpPut("{collaboratorId:int}/change-identification-code")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> ChangeIdentificationCode(int collaboratorId, [FromBody] ChangeIdentificationCodeRequest request)
+        {
+            await _service.ChangeIdentificationCode(collaboratorId, request.NewIdentificationCode);
+            return NoContent();
+        }
+        /// <summary>
+        /// Obtém o resumo do colaborador autenticado.
+        /// </summary>
+        /// <returns> Resumo do colaborador autenticado.</returns>
+        [HttpGet("summary")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        public async Task<ActionResult<CollaboratorSummaryResponse>> GetSummary()
+        {
+            var collaboratorIdString = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (string.IsNullOrEmpty(collaboratorIdString))
+            {
+                return Unauthorized("Identificador do colaborador não encontrado na sessão.");
+            }
+
+            var summary = await _service.GetCollaboratorSummaryAsync(collaboratorIdString);
+
+            return Ok(summary);
+        }
+
+
+
     }
 }

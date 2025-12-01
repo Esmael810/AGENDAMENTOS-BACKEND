@@ -46,8 +46,8 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Database.Contexts
                     .Where(p => p.ClrType == typeof(DateTime) || p.ClrType == typeof(DateTime?)))
                 {
                     bool shouldBeUnspecified =
-                    (entityType.ClrType == typeof(AGENDAMENTOS.BACKEND.DOMAIN.Schedulings.Scheduling) && (property.Name == "Start" || property.Name == "End")) ||
-                    (entityType.ClrType == typeof(AGENDAMENTOS.BACKEND.DOMAIN.Availabilities.Availability) && property.Name == "Date");
+                    (entityType.ClrType == typeof(Scheduling) && (property.Name == "Start" || property.Name == "End")) ||
+                    (entityType.ClrType == typeof(Availability) && property.Name == "Date");
 
                     if (shouldBeUnspecified)
                     {

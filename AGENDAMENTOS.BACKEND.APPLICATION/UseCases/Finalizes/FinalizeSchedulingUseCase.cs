@@ -24,8 +24,7 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.UseCases.Finalizes
             _schedulingRepository = schedulingRepository;
             _collaboratorsRepository = collaboratorsRepository;
             _valueCalculatorService = valueCalculatorService;
-            _getActiveToleancePointUseCase = getActiveToleancePointUseCase;
-            
+            _getActiveToleancePointUseCase = getActiveToleancePointUseCase;  
         }
 
         public async Task<SchedulingResponseDTO> ExecuteAsync(int schedulingId, bool isAdmin)
@@ -57,7 +56,6 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.UseCases.Finalizes
             var municipalityId = collaborator.MunicipalityId;
 
             var activesTolerance = await _getActiveToleancePointUseCase.ExecuteAsync(scheduling.Start, scheduling.End, collaborator.IslandId, municipalityId);
-
 
             var finalValue = await _valueCalculatorService.CalculateAsync(collaborator.Category, hours, scheduling.Start, scheduling.End, municipalityId, activesTolerance);
 

@@ -21,6 +21,14 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.UseCases
 
         public async Task<CollaboratorResponseDTO> ExecuteAsync(CreateCollaboratorDTO collaboratorDTO)
         {
+
+            var isDuplicad = await _collaboratorRepository.IsIdentificationCodeUniqueAsync(collaboratorDTO.IdentificationCode);
+            if (isDuplicad)
+            {
+                throw new BussinessException("Este codigo já esta em uso por um outro colaborador.");
+            }
+
+
             var category = await _categoryRepository.GetByIdAsync(collaboratorDTO.CategoryId);
             if (category == null)
             {
@@ -35,8 +43,12 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.UseCases
                 Email = collaboratorDTO.Email,
                 Contact = collaboratorDTO.Contact,
                 Nif = collaboratorDTO.Nif,
-                MunicipalityId = collaboratorDTO.MunicipalityId
+                MunicipalityId = collaboratorDTO.MunicipalityId,
+                IslandId = collaboratorDTO.IslandId,
+                //IdentificationCode = collaboratorDTO.IdentificationCode
+
             };
+            collaborator.UpdateIdentificationCode(collaboratorDTO.IdentificationCode);
 
             await _collaboratorRepository.AddAsync(collaborator);
 
@@ -48,7 +60,10 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.UseCases
                 Email = collaborator.Email,
                 Contact = collaborator.Contact,
                 Nif = collaborator.Nif,
-                MunicipalityId = collaborator.MunicipalityId
+                MunicipalityId = collaborator.MunicipalityId,
+                IslandId = collaborator.IslandId,
+                IdentificationCode = collaborator.IdentificationCode
+
             };
 
         }

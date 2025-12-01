@@ -29,6 +29,7 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.DependencyInjection
             services.AddScoped<IValueCalculatorService, ValueCalculatorService>();
             services.AddScoped<ICalculateRuleService, CalculateRuleService>();
             
+            
 
 
             // services.AddScoped<IAuthService, AuthService>();
@@ -39,6 +40,7 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.DependencyInjection
             services.AddScoped<DeleteCollaboratorUseCase>();
             services.AddScoped<GetAllCollaboratorUseCase>();
             services.AddScoped<GetCollaboratorByIdUseCase>();
+            services.AddScoped<CollaboratorSummaryUseCase>();
 
             //services.AddScoped<CreateSchedulingUseCase>();
             services.AddScoped<UpdateSchedulingUseCase>();
@@ -79,11 +81,10 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.DependencyInjection
             services.AddScoped<GetCalculateRuleByIdUseCase>();
             services.AddScoped<UpdateCalculateRuleUseCase>();
 
-        
+            services.AddScoped<ChangeIdentificationCodeUseCase>();
+            services.AddScoped<IdentifyCollaboratorUseCase>();
 
-
-
-
+    
             return services;
 
         }

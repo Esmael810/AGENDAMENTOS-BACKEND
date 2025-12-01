@@ -21,6 +21,7 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Repositories
 
             collaborator.Email = _dataEncryptionService.Encrypt(collaborator.Email);
             collaborator.Contact = _dataEncryptionService.Encrypt(collaborator.Contact);
+            collaborator.Nif = _dataEncryptionService.Encrypt(collaborator.Nif);
 
             _context.Collaborators.Add(collaborator);
             await _context.SaveChangesAsync();
@@ -39,6 +40,7 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Repositories
             {
                 c.Email = _dataEncryptionService.Decrypt(c.Email);
                 c.Contact = _dataEncryptionService.Decrypt(c.Contact);
+                c.Nif = _dataEncryptionService.Decrypt(c.Nif);
             }
             return collaborators;
         }
@@ -57,6 +59,7 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Repositories
             {
                 collaborator.Email = _dataEncryptionService.Decrypt(collaborator.Email);
                 collaborator.Contact = _dataEncryptionService.Decrypt(collaborator.Contact);
+                collaborator.Nif = _dataEncryptionService.Decrypt(collaborator.Nif);
             }
             return collaborator;
         }
@@ -64,6 +67,7 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Repositories
         {
             collaborator.Email = _dataEncryptionService.Encrypt(collaborator.Email);
             collaborator.Contact = _dataEncryptionService.Encrypt(collaborator.Contact);
+            collaborator.Nif = _dataEncryptionService.Encrypt(collaborator.Nif);
 
             _context.Collaborators.Update(collaborator);
             await _context.SaveChangesAsync();
@@ -78,6 +82,45 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Repositories
                 await _context.SaveChangesAsync();
             }
         }
+
+        public async Task<Collaborator?> GetByIdWithCategoryAsync(int id)
+        {
+            var collaborator = await _context.Collaborators
+            .Include(c => c.Category)
+            .AsNoTracking()
+            .FirstOrDefaultAsync(c => c.Id == id);
+
+            if (collaborator != null)
+            {
+                collaborator.Email = _dataEncryptionService.Decrypt(collaborator.Email);
+                collaborator.Contact = _dataEncryptionService.Decrypt(collaborator.Contact);
+                collaborator.Nif = _dataEncryptionService.Decrypt(collaborator.Nif);
+            }
+            return collaborator;
+        }
+
+        public async Task<Collaborator?> GetByIdentificationCodeAsync(string code)
+        {
+
+            var collaborator = await _context.Collaborators
+                .Include(c => c.Category)
+                .AsNoTracking()
+                .FirstOrDefaultAsync(c => c.IdentificationCode == code);
+
+            if (collaborator != null)
+            {
+                collaborator.Email = _dataEncryptionService.Decrypt(collaborator.Email);
+                collaborator.Contact = _dataEncryptionService.Decrypt(collaborator.Contact);
+                collaborator.Nif = _dataEncryptionService.Decrypt(collaborator.Nif);
+            }
+            return collaborator;
+        }
+
+        public async Task<bool> IsIdentificationCodeUniqueAsync(string code)
+        {
+            return await _context.Collaborators.AnyAsync(c => c.IdentificationCode == code);
+        }
+
 
 
     }

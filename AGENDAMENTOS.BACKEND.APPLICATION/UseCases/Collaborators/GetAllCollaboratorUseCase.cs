@@ -30,6 +30,8 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.UseCases.Collaborators
                 Contact = c.Contact,
                 Nif = c.Nif,
                 MunicipalityId = c.Municipality.Id,
+                IslandId = c.IslandId,
+                IdentificationCode = c.IdentificationCode
 
             });
         }

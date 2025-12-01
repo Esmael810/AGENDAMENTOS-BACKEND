@@ -70,8 +70,6 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.UseCases.Availabilities
 
                         allPossiblePeriod.Add(new AvailabilityResponseDTO
                         {
-
-
                             Date = currentStart.Date,
                             StartTime = currentStart.TimeOfDay,
                             EndTime = currentEnd.TimeOfDay,

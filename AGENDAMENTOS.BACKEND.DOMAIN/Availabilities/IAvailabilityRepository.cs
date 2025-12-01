@@ -21,6 +21,10 @@ namespace AGENDAMENTOS.BACKEND.DOMAIN.Availabilities
 
         Task<int> CountPedingAvailabilityByCollaborator(int collaboratorId);
 
+        Task<IEnumerable<Availability>> GetPedingAvailabilityByCollaborator(int collaboratorId);
+
+        Task<IEnumerable<Availability>> GetConfirmedByCollaboratorAsync(int collaboratorId);
+
 
 
 

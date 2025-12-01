@@ -36,7 +36,9 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.UseCases.Collaborators
                 Contact = collaborator.Contact,
                 Nif = collaborator.Nif,
                 Email = collaborator.Email,
-                MunicipalityId = collaborator.MunicipalityId
+                MunicipalityId = collaborator.MunicipalityId,
+                IslandId = collaborator.IslandId,
+                IdentificationCode = collaborator.IdentificationCode
 
             };
         }

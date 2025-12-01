@@ -16,8 +16,5 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.UseCases.TolerancePoints
         public ToleranceType Type { get; set; }
         public int? IslandId { get; set; }
         public int? MunicipalityId { get; set; }
-
-
-    } 
-      
+    }    
 }

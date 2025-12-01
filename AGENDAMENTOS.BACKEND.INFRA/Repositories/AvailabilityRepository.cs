@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -39,7 +40,7 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Repositories
             .Select(sa => sa.Availability)
             .ToListAsync();
         }
-        
+
         public async Task<Availability?> GetByIdAsync(int id)
         {
             return await _context.Availabilities
@@ -99,6 +100,20 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Repositories
             return await _context.Availabilities
             .Where(a => a.CollaboratorId == collaboratorId && a.Status == AvailabilityStatus.PENDENTE)
             .CountAsync();
+        }
+
+        public async Task<IEnumerable<Availability>> GetPedingAvailabilityByCollaborator(int collaboratorId)
+        {
+            return await _context.Availabilities
+            .Where(a => a.CollaboratorId == collaboratorId && a.Status == AvailabilityStatus.PENDENTE)
+            .ToListAsync();
+        }
+
+        public async Task<IEnumerable<Availability>> GetConfirmedByCollaboratorAsync(int collaboratorId)
+        {
+            return await _context.Availabilities
+                .Where(a => a.CollaboratorId == collaboratorId && a.Status == AvailabilityStatus.CONFIRMADO)
+                .ToListAsync();
         }
 
         /*

@@ -16,6 +16,12 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.Services
         private readonly GetCollaboratorByIdUseCase _getByIdUseCase;
         private readonly UpdateCollaboratorUseCase _updateUseCase;
         private readonly DeleteCollaboratorUseCase _deleteUseCase;
+        private readonly ChangeIdentificationCodeUseCase _changeUseCase;
+        private readonly IdentifyCollaboratorUseCase _identifyCollaboratorUseCase;
+        private readonly CollaboratorSummaryUseCase _collaboratorSummaryUseCase;
+
+
+        // private readonly AccessCalendarUseCase _calendarUseCase;
 
 
         public CollaboratorService(
@@ -23,17 +29,28 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.Services
             GetAllCollaboratorUseCase getAllUseCase,
             GetCollaboratorByIdUseCase getByIdUseCase,
             UpdateCollaboratorUseCase updateUseCase,
-            DeleteCollaboratorUseCase deleteUseCase)
+            DeleteCollaboratorUseCase deleteUseCase,
+            ChangeIdentificationCodeUseCase changeUseCase,
+            // AccessCalendarUseCase calendarUseCase,
+            IdentifyCollaboratorUseCase identifyCollaboratorUseCase,
+            CollaboratorSummaryUseCase collaboratorSummaryUseCase
+
+
+            )
         {
             _createUseCase = createUseCase;
             _getAllUseCase = getAllUseCase;
             _getByIdUseCase = getByIdUseCase;
             _updateUseCase = updateUseCase;
             _deleteUseCase = deleteUseCase;
+            _changeUseCase = changeUseCase;
+            // _calendarUseCase = calendarUseCase;
+            _identifyCollaboratorUseCase = identifyCollaboratorUseCase;
+            _collaboratorSummaryUseCase = collaboratorSummaryUseCase;
         }
         public async Task<CollaboratorResponseDTO> CreateAsync(CreateCollaboratorDTO createCollaboratorDTO)
         {
-            
+
             return await _createUseCase.ExecuteAsync(createCollaboratorDTO);
         }
 
@@ -41,11 +58,11 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.Services
         {
             return await _getAllUseCase.GetAllAsync();
         }
-        
+
         public async Task<CollaboratorResponseDTO> GetByIdAsync(int id)
         {
             var collaborator = await _getByIdUseCase.GetByIdAsync(id);
-            if(collaborator == null)
+            if (collaborator == null)
             {
                 throw new DomainNotFoundException<Collaborator>(id);
             }
@@ -60,7 +77,34 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.Services
 
         public async Task<bool> DeleteAsync(int id)
         {
-           return await _deleteUseCase.ExecuteAsync(id);
+            return await _deleteUseCase.ExecuteAsync(id);
         }
+
+        public async Task ChangeIdentificationCode(int collaboratorId, string newCode)
+        {
+            await _changeUseCase.ExecuteAsync(collaboratorId, newCode);
+        }
+
+        public async Task<IdentifyCollaboratorResponse> IdentifyAsync(IdentifyCollaboratorRequest request)
+        {
+            return await _identifyCollaboratorUseCase.ExecuteAsync(request);
+        }
+
+        public async Task<CollaboratorSummaryResponse> GetCollaboratorSummaryAsync(string collaboratorIdString)
+        {
+            if (!int.TryParse(collaboratorIdString, out int collaboratorId))
+            {
+                throw new BussinessException("O identificador do colaborador é inválido.");
+            }
+            return await _collaboratorSummaryUseCase.ExecuteAsync(collaboratorId);
+        }
+
+
+
+
+        /*  public async Task<CollaboratorAccessResponseDTO> AccessCalendar(string code)
+       {
+           return await _calendarUseCase.ExecuteAsync(code);
+       }*/
     }
 }

@@ -4,6 +4,7 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
+using AGENDAMENTOS.BACKEND.DOMAIN.Enums;
 using AGENDAMENTOS.BACKEND.DOMAIN.Schedulings;
 using AGENDAMENTOS.BACKEND.INFRA.Database.Contexts;
 using Microsoft.EntityFrameworkCore;
@@ -49,7 +50,6 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Repositories
             .ToListAsync();
         }
         
-
         public async Task UpdateAsync(Scheduling scheduling)
         {
             _context.Schedulings.Update(scheduling);
@@ -66,10 +66,16 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Repositories
             }
         }
 
-
         public async Task<bool> ExistsAsync(Expression<Func<Scheduling, bool>> predicate)
         {
             return await _context.Schedulings.AnyAsync(predicate);
+        }
+
+        public async Task<IEnumerable<Scheduling>> GetCompletedByCollaboratorIdAsync(int collaboratorId)
+        {
+            return await _context.Schedulings
+            .Where(s => s.CollaboratorId == collaboratorId && s.Status == SchedulingsStatus.CONFIRMADO)
+            .ToListAsync();
         }
 
     }

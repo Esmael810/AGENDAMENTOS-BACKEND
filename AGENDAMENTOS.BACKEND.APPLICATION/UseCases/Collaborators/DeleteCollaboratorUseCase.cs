@@ -33,8 +33,5 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.UseCases.Collaborators
             await _repository.DeleteAsync(id);
             return true;
         }
-         
-        
-
     }
 }

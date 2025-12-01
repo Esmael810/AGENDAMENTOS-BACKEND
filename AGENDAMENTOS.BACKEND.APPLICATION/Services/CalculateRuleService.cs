@@ -40,7 +40,5 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.Services
             return _updateUseCase.UpdateAsync(updateCalculateRuleDTO);
         }
 
-
-
     }
 }

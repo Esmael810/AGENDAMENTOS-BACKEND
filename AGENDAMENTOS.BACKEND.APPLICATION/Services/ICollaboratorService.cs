@@ -13,6 +13,12 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.Services
         Task<IEnumerable<CollaboratorResponseDTO>> GetAllAsync();
         Task<CollaboratorResponseDTO> GetByIdAsync(int id);
         Task UpdateAsync(UpdateCollaboratorDTO dto);
-        Task <bool> DeleteAsync(int id);
+        Task<bool> DeleteAsync(int id);
+        Task<IdentifyCollaboratorResponse> IdentifyAsync(IdentifyCollaboratorRequest request);
+        Task ChangeIdentificationCode(int collaboratorId, string newCode);
+        //Task<CollaboratorAccessResponseDTO> AccessCalendar(string code);
+
+        Task<CollaboratorSummaryResponse> GetCollaboratorSummaryAsync(string collaboratorId);
+
     }
 }

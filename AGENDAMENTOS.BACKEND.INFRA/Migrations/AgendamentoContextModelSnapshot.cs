@@ -283,6 +283,10 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<string>("IdentificationCode")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.Property<int>("IslandId")
                         .HasColumnType("integer");
 
@@ -293,8 +297,9 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<int>("Nif")
-                        .HasColumnType("integer");
+                    b.Property<string>("Nif")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.HasKey("Id");
 
@@ -1515,12 +1520,24 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Migrations
                     b.Property<DateTime>("End")
                         .HasColumnType("timestamp without time zone");
 
+                    b.Property<decimal>("Holiday200DayTimeValue")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("Holiday220NightValue")
+                        .HasColumnType("numeric");
+
                     b.Property<DateTime>("Start")
                         .HasColumnType("timestamp without time zone");
 
                     b.Property<string>("Status")
                         .IsRequired()
                         .HasColumnType("text");
+
+                    b.Property<decimal>("Sub15DayValue")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("Sub20NightValue")
+                        .HasColumnType("numeric");
 
                     b.Property<DateTime>("UpdateDate")
                         .HasColumnType("timestamp with time zone");

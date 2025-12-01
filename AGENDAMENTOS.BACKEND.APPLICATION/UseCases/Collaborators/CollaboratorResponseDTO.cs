@@ -12,7 +12,9 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.UseCases.Collaborators
         public string Category { get; set; } = string.Empty;
         public string Email { get; set; } = string.Empty;
         public string Contact { get; set; } = string.Empty;
-        public int Nif { get; set; }
+        public string Nif { get; set; } = string.Empty;
         public int MunicipalityId { get; set; }
+        public int IslandId { get; set; }
+        public string IdentificationCode { get; set; } = string.Empty;
     }
 }

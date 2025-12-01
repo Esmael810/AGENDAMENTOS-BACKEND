@@ -24,8 +24,13 @@ namespace AGENDAMENTOS.BACKEND.DOMAIN.Schedulings
         public Collaborator Collaborator { get; private set; } = null!;
 
         public string Description { get; set; } = string.Empty;
-       
+
         public ICollection<SchedulingAvailability> SchedulingAvailabilities { get; private set; } = new List<SchedulingAvailability>();
+
+        public decimal Sub15DayValue { get; set; } = 0.0m;
+        public decimal Sub20NightValue { get; set; } = 0.0m;
+        public decimal Holiday200DayTimeValue { get; set; } = 0.0m;
+        public decimal Holiday220NightValue{ get; set; } = 0.0m;
 
         protected Scheduling() { }
 
@@ -42,8 +47,24 @@ namespace AGENDAMENTOS.BACKEND.DOMAIN.Schedulings
                 throw new InvalidOperationException("A disponibilidade deve estar confirmada para criar um agendamento.");
             }
             CollaboratorId = availability.CollaboratorId;
+            /*Start = availability.Date.Add(availability.StartTime);
+            End = availability.Date.Add(availability.EndTime);*/
+
             Start = availability.Date.Add(availability.StartTime);
-            End = availability.Date.Add(availability.EndTime);
+
+
+            var schedulingEnd = availability.Date.Add(availability.EndTime);
+
+            if (availability.EndTime < availability.StartTime)
+            {
+                End = schedulingEnd.AddDays(1);
+            }
+            else
+            {
+                End = schedulingEnd;
+            }
+
+
             CalculatedValue = calculatedValue;
             Status = SchedulingsStatus.CONFIRMADO;
             Description = availability.Description;

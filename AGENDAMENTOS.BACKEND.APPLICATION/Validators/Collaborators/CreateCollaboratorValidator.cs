@@ -33,10 +33,20 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.Validators.Collaborators
 
             RuleFor(x => x.Nif)
             .NotEmpty()
-            .WithMessage("O Nif do Colaborador é obrigatorio.")
-            .Must(nif => nif.ToString().Length == 9)
-            .WithMessage("O Nif deve ter 9 números.");
+            .WithMessage("O Nif do Colaborador é obrigatório.")
+            .Length(9)
+            .WithMessage("O Nif deve ter 9 digitos.")
+            .Must(nif => nif.All(char.IsDigit))
+            .WithMessage("O Nif deve conter apenas números.");
 
+            RuleFor(x => x.IdentificationCode)
+            
+            .NotEmpty()
+            .WithMessage("O código de Identificação inicial é obrigatório.");
+
+            RuleFor(x => x.IdentificationCode)
+            .Must(IdentificationCodeValidator.IsCodeFormatValid)
+            .WithMessage("O código inicial alfanumerico deve ter exatamente 8 caracteres (A-Z, 0-9).");
         }
     }
 }
