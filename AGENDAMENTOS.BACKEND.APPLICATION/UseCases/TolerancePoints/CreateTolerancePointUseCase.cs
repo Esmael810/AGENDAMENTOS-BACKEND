@@ -58,15 +58,6 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.UseCases.TolerancePoints
                 }
             }
 
-            /* if (toleranceType == ToleranceType.ISLAND && !createTolerancePointUseCaseDTO.MunicipalityId.HasValue)
-             {
-                 throw new BussinessException("O tipo de tolerância para uma ilha requer a idenntificação da Ilha.");
-             }
-
-             if (toleranceType == ToleranceType.MUNICIPALITY && !createTolerancePointUseCaseDTO.MunicipalityId.HasValue)
-             {
-                 throw new BussinessException("O tipo de tolerância para um para um municipio requer a identificação do Municipio.");
-             }*/
 
             if (toleranceType == ToleranceType.MUNICIPALITY)
             {
