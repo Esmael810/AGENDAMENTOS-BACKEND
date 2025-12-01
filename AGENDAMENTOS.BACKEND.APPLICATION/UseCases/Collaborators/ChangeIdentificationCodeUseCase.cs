@@ -28,7 +28,7 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.UseCases.Collaborators
             var existCode = await _collaboratorsRepository.IsIdentificationCodeUniqueAsync(standardizedNewCode);
             if (existCode)
             {
-                throw new BussinessException("Este código ja esta em uso por outro colaborador. Escolha outro");
+                throw new BussinessException("Este código já esta em uso por outro colaborador. Escolha outro");
             }
 
             var collaborator = await _collaboratorsRepository.GetByIdAsync(collaboratorId);

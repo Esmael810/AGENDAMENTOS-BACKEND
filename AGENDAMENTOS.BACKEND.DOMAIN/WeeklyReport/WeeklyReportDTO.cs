@@ -1,0 +1,18 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+
+namespace AGENDAMENTOS.BACKEND.APPLICATION.DOMAIN.WeeklyReport
+{
+    public class WeeklyReportDTO
+    {
+        public int CollaboratorId { get; set; }
+        public string CollaboratorName { get; set; } = string.Empty;
+        public string CollaboratorEmail { get; set; } = string.Empty;
+        public string CategoryName { get; set; } = string.Empty;
+        public int CompletedShifts { get; set; }
+        public double TotalHours { get; set; }
+        public decimal TotalValue{ get; set; }
+    }
+}

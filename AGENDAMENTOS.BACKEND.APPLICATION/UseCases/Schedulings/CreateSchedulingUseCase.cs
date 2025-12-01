@@ -23,7 +23,7 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.UseCases.Schedulings
         private readonly ICollaboratorsRepository _collaboratorRepository;
        
 
-        public CreateSchedulingUseCase(ISchedulingRepository schedulingRepository, IAvailabilityRepository availabilityRepository, ICollaboratorsRepository collaboratorsRepository /*IValueCalculatorService valueCalculatorService*/)
+        public CreateSchedulingUseCase(ISchedulingRepository schedulingRepository, IAvailabilityRepository availabilityRepository, ICollaboratorsRepository collaboratorsRepository)
         {
             _schedulingrepository = schedulingRepository;
             _availabilityRepository = availabilityRepository;

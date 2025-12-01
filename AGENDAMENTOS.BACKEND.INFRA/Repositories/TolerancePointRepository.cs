@@ -53,7 +53,6 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Repositories
             (municipalityId.HasValue && tp.MunicipalityId == municipalityId.Value) ||
             (islandId.HasValue && !municipalityId.HasValue && tp.IslandId == islandId.Value));
 
-
             return await query.ToListAsync();
         }
 
