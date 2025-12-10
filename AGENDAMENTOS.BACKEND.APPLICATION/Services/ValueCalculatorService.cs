@@ -69,6 +69,8 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.Services
                 nightMultiplication = 1.0m + (rule.NightlyBaseBonus.Value / 100m);
 
                 response.Sub_15_Day_CVE = dayHours * baseDailyValue * nightMultiplication;
+                
+                response.Sub_20_Night_CVE = nightHours * baseDailyValue * nightMultiplication;
 
                 totatalFinalValue += response.Sub_15_Day_CVE + response.Sub_20_Night_CVE;
             }
@@ -103,16 +105,16 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.Services
             response.Sub_220_HolidayNight_CVE = Math.Round(response.Sub_220_HolidayNight_CVE, 2);
 
             return response;
-            
-        
+
+
         }
-    
+
         public async Task<decimal> CalculateAsync(Category category, decimal durationHours, DateTime start, DateTime end, int municipalityId, IEnumerable<ToleranceResponseDTO> activeTolerances)
         {
             var result = await CalculateDetailAsync(category, durationHours, start, end, municipalityId, activeTolerances);
 
             return result.FinalValue;
-        
+
         }
 
         private decimal CalculateNightHours(DateTime start, DateTime end)

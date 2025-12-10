@@ -9,5 +9,6 @@ namespace AGENDAMENTOS.BACKEND.DOMAIN.WeeklyReport
 {
     public interface IWeeklyRepository
     {
+        Task<IEnumerable<WeeklyReportDTO>> GetReportAsync(DateTime start, DateTime end);
     }
 }

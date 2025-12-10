@@ -17,8 +17,11 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.Services
         Task<IdentifyCollaboratorResponse> IdentifyAsync(IdentifyCollaboratorRequest request);
         Task ChangeIdentificationCode(int collaboratorId, string newCode);
         //Task<CollaboratorAccessResponseDTO> AccessCalendar(string code);
-
         Task<CollaboratorSummaryResponse> GetCollaboratorSummaryAsync(string collaboratorId);
+        Task LogoutAsync(string token);
+
+        Task<(int? islandId, int? municipalityId)> GetLocationAsync(int collaboratorId);
+
 
     }
 }

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using AGENDAMENTOS.BACKEND.APPLICATION.Services;
 using AGENDAMENTOS.BACKEND.DOMAIN.Availabilities;
 using AGENDAMENTOS.BACKEND.DOMAIN.CalculateRules;
 using AGENDAMENTOS.BACKEND.DOMAIN.Categories;
@@ -10,9 +11,13 @@ using AGENDAMENTOS.BACKEND.DOMAIN.Islands;
 using AGENDAMENTOS.BACKEND.DOMAIN.Municipalities;
 using AGENDAMENTOS.BACKEND.DOMAIN.Repositories;
 using AGENDAMENTOS.BACKEND.DOMAIN.Schedulings;
+using AGENDAMENTOS.BACKEND.DOMAIN.Token;
 using AGENDAMENTOS.BACKEND.DOMAIN.ToleracePoints;
+using AGENDAMENTOS.BACKEND.DOMAIN.WeeklyReport;
 using AGENDAMENTOS.BACKEND.INFRA.Database.Contexts;
+using AGENDAMENTOS.BACKEND.INFRA.PdfGenerators;
 using AGENDAMENTOS.BACKEND.INFRA.Repositories;
+using AGENDAMENTOS.BACKEND.INFRA.Security;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
@@ -34,7 +39,13 @@ namespace AGENDAMENTOS.BACKEND.INFRA.DependencyInjection
             services.AddScoped<ITolerancePointRepository, TolerancePointRepository>();
             services.AddScoped<IIslandRepository, IslandRepository>();
             services.AddScoped<IMunicipalityRepository, MunicipalityRepository>();
+            services.AddScoped<ITokenRepository, NoOpTokenRepository>();
+            services.AddScoped<IWeeklyRepository, WeeklyRepository>();
+            
 
+            services.AddScoped<IPdfGenerator, PdfGenerator>();
+
+           // services.AddSingleton<DataEncryptionService>();
 
             return services;
         }

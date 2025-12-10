@@ -15,6 +15,9 @@ namespace AGENDAMENTOS.BACKEND.DOMAIN.Repositories
         Task DeleteAsync(int id);
         Task<Collaborator?> GetByIdentificationCodeAsync(string code);
         Task<bool> IsIdentificationCodeUniqueAsync(string code);
+
+        Task<(int? islandId, int? municipalityId)> GetLocationByIdAsync(int collaboratorId);
+
         //Task UpdateIdentificationCodeAsync(int collaboratorId, string newcode);
 
 

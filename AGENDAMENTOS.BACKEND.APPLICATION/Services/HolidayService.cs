@@ -1,29 +1,32 @@
-/*using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using AGENDAMENTOS.BACKEND.APPLICATION.UseCases.Holidays;
+using AGENDAMENTOS.BACKEND.DOMAIN.Holidays;
+
+
 
 namespace AGENDAMENTOS.BACKEND.APPLICATION.Services
 {
-    public class HolidayService
+    public class HolidayService : IHolidayService
     {
-        private readonly CreateHolidayUseCase _createHolidayUseCase;
-        private readonly GetAllHolidayUseCase _getAllHolidayUseCase;
+        private readonly IHolidayRepository _holidayRepository;
 
-        public HolidayService(CreateHolidayUseCase createHolidayUseCase, GetAllHolidayUseCase getAllHolidayUseCase)
+        public HolidayService(IHolidayRepository holidayRepository)
         {
-            _createHolidayUseCase = createHolidayUseCase;
-            _getAllHolidayUseCase = getAllHolidayUseCase;
+            _holidayRepository = holidayRepository;
         }
 
-        public async Task<HolidayResponseDTO> CreateHolidayAsync(CreateHolidayDTO createHolidayDTO)
+        public async Task<string> CheckAndGetObservationAsync(DateTime date, int? municipalityId)
         {
-            return await _createHolidayUseCase.ExecuteAsync(createHolidayDTO);
-        }
-        public async Task<IEnumerable<HolidayResponseDTO>> GetHolidaysAsync()
-        {
-            return await _getAllHolidayUseCase.ExecuteAsync();
+            bool isHoliday = await _holidayRepository.ExistsAsync(date.Date, municipalityId);
+
+            if (isHoliday)
+            {
+                return $"Trabalho realizado em Feriado ({date.ToShortDateString()}).";
+            }
+
+            return string.Empty;
         }
     }
-}*/
+}

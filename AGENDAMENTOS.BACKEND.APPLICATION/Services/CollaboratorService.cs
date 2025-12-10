@@ -19,6 +19,8 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.Services
         private readonly ChangeIdentificationCodeUseCase _changeUseCase;
         private readonly IdentifyCollaboratorUseCase _identifyCollaboratorUseCase;
         private readonly CollaboratorSummaryUseCase _collaboratorSummaryUseCase;
+        private readonly IdentificationCodeLogoutUseCase _logoutUseCase;
+        private readonly GetCollaboratorLocationUseCase _locationUseCase;
 
 
         // private readonly AccessCalendarUseCase _calendarUseCase;
@@ -33,9 +35,8 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.Services
             ChangeIdentificationCodeUseCase changeUseCase,
             // AccessCalendarUseCase calendarUseCase,
             IdentifyCollaboratorUseCase identifyCollaboratorUseCase,
-            CollaboratorSummaryUseCase collaboratorSummaryUseCase
-
-
+            CollaboratorSummaryUseCase collaboratorSummaryUseCase, IdentificationCodeLogoutUseCase logoutUseCase,
+            GetCollaboratorLocationUseCase locationUseCase
             )
         {
             _createUseCase = createUseCase;
@@ -47,6 +48,9 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.Services
             // _calendarUseCase = calendarUseCase;
             _identifyCollaboratorUseCase = identifyCollaboratorUseCase;
             _collaboratorSummaryUseCase = collaboratorSummaryUseCase;
+            _logoutUseCase = logoutUseCase;
+            _locationUseCase = locationUseCase;
+
         }
         public async Task<CollaboratorResponseDTO> CreateAsync(CreateCollaboratorDTO createCollaboratorDTO)
         {
@@ -97,6 +101,16 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.Services
                 throw new BussinessException("O identificador do colaborador é inválido.");
             }
             return await _collaboratorSummaryUseCase.ExecuteAsync(collaboratorId);
+        }
+
+        public async Task LogoutAsync(string token)
+        {
+            await _logoutUseCase.ExecuteAsync(token);
+        }
+
+        public async Task<(int? islandId, int? municipalityId)> GetLocationAsync(int collaboratorId)
+        {
+            return await _locationUseCase.ExecuteAsync(collaboratorId);
         }
 
 

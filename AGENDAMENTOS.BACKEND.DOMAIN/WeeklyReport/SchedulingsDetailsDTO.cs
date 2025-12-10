@@ -10,7 +10,7 @@ namespace AGENDAMENTOS.BACKEND.DOMAIN.WeeklyReport
         public DateTime Start { get; set; }
         public DateTime End { get; set; }
         public string Status { get; set; } = string.Empty;
-        public decimal CalculateValue { get; set; }
+        public decimal CalculatedValue { get; set; }
         public string Observations { get; set; } = string.Empty;
 
     }

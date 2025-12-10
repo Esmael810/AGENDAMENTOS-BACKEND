@@ -121,7 +121,21 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Repositories
             return await _context.Collaborators.AnyAsync(c => c.IdentificationCode == code);
         }
 
+        public async Task<(int? islandId, int? municipalityId)> GetLocationByIdAsync(int collaboratorId)
+        {
+            var location = await _context.Collaborators
+            .Where(c => c.Id == collaboratorId)
+            .Select(c => new { c.IslandId, c.MunicipalityId })
+            .AsNoTracking()
+            .FirstOrDefaultAsync();
 
+            if (location == null)
+            {
+                return (null, null);
+            }
+
+            return (location.IslandId, location.MunicipalityId);
+        }
 
     }
 }

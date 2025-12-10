@@ -28,12 +28,13 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.DependencyInjection
             services.AddScoped<ITolerancePointService, TolerancePointService>();
             services.AddScoped<IValueCalculatorService, ValueCalculatorService>();
             services.AddScoped<ICalculateRuleService, CalculateRuleService>();
-            
-            
+            services.AddScoped<ITokenDecoderationService, NoOpTokenDecoderationService>();
+            services.AddScoped<IWeeklyReportService, WeeklyReportService>();
+            services.AddScoped<IHolidayService, HolidayService>();
+            services.AddScoped<IToleraceGenerateService, ToleraceGenerateService>();
 
 
             // services.AddScoped<IAuthService, AuthService>();
-
 
             services.AddScoped<CreateCollaboratorUseCase>();
             services.AddScoped<UpdateCollaboratorUseCase>();
@@ -41,6 +42,7 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.DependencyInjection
             services.AddScoped<GetAllCollaboratorUseCase>();
             services.AddScoped<GetCollaboratorByIdUseCase>();
             services.AddScoped<CollaboratorSummaryUseCase>();
+            services.AddScoped<GetCollaboratorLocationUseCase>();
 
             //services.AddScoped<CreateSchedulingUseCase>();
             services.AddScoped<UpdateSchedulingUseCase>();
@@ -60,12 +62,10 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.DependencyInjection
 
             services.AddScoped<ValueCalculatorService>();
 
-           
             services.AddScoped<CancelSchedulingUseCase>();
             services.AddScoped<ConfirmAvailabilityUseCase>();
             services.AddScoped<CancelAvailabilityUseCase>();
 
-          
             services.AddScoped<GetAvailablesByDateUSeCase>();
 
             services.AddScoped<CreateTolerancePointUseCase>();
@@ -83,6 +83,7 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.DependencyInjection
 
             services.AddScoped<ChangeIdentificationCodeUseCase>();
             services.AddScoped<IdentifyCollaboratorUseCase>();
+            services.AddScoped<IdentificationCodeLogoutUseCase>();
 
     
             return services;

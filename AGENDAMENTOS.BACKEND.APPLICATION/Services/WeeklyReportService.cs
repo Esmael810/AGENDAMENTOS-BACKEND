@@ -4,49 +4,112 @@ using System.Linq;
 using System.Threading.Tasks;
 using AGENDAMENTOS.BACKEND.APPLICATION.UseCases.WeeklyReports;
 using AGENDAMENTOS.BACKEND.DOMAIN.Exceptions;
+using AGENDAMENTOS.BACKEND.DOMAIN.WeeklyReport;
+using Microsoft.Extensions.Logging;
 using FluentValidation;
+using AGENDAMENTOS.BACKEND.DOMAIN.Schedulings;
+using AGENDAMENTOS.BACKEND.DOMAIN.Enums;
 
 namespace AGENDAMENTOS.BACKEND.APPLICATION.Services
 {
-    public class WeeklyReportService //: IWeeklyReportService
+    public class WeeklyReportService : IWeeklyReportService
     {
-      /*  private readonly WeeklyReportUseCase _weeklyReportUseCase;
+        private readonly IWeeklyRepository _weeklyRepository;
         private readonly IPdfGenerator _pdfGenerator;
-        private readonly IEmailSender _emailSender;
-        private ILogger<WeeklyReportService> _logger;
+        // private readonly IEmailSender _emailSender;
+        private readonly ILogger<WeeklyReportService> _logger;
 
-        public WeeklyReportService(WeeklyReportUseCase weeklyReportUseCase, IPdfGenerator pdfGenerator, IEmailSender emailSender, ILogger<RelatorioSemanalOrchestratorService> logger)
+        private readonly IHolidayService _holidayService;
+        private readonly IToleraceGenerateService _toleraceGenerateService;
+        private readonly ICollaboratorService _collaboratorService;
+
+        public WeeklyReportService(IWeeklyRepository weeklyRepository, IPdfGenerator pdfGenerator, ILogger<WeeklyReportService> logger, IHolidayService holidayService, IToleraceGenerateService toleraceGenerateService, ICollaboratorService collaboratorService /*IEmailSender emailSender, */)
         {
-            _weeklyReportUseCase = weeklyReportUseCase;
+            _weeklyRepository = weeklyRepository;
             _pdfGenerator = pdfGenerator;
-            _emailSender = emailSender;
+            //_emailSender = emailSender;
             _logger = logger;
+            _holidayService = holidayService;
+            _toleraceGenerateService = toleraceGenerateService;
+            _collaboratorService = collaboratorService;
         }
         public async Task GenerateAndRegisterReportsAsync()
         {
-            _logger.LogInformation("Iniciando o processo de geraçao de relatorios semanais.");
+            DateTime today = DateTime.Today;
+            DateTime end = today.Date.AddDays(1).AddTicks(-1);
 
-            var dados = await _weeklyReportUseCase.ExecuteAsync();
 
-            if (!dados.Any())
+            DateTime start = today.AddDays(-(int)today.DayOfWeek - 6);
+            start = start.Date;
+
+            _logger.LogInformation("Período de busca: {Start} a {End}",
+            start.ToShortDateString(), end.ToShortDateString());
+
+            var reportsData = await _weeklyRepository.GetReportAsync(start, end);
+
+            if (!reportsData.Any())
             {
-                throw new BussinessException("Nenhum agendamento(turnos) encontrada na semana passada.");
+                _logger.LogWarning("Nenhum agendamento encontrado na semana passada.");
+                return;
             }
-            foreach (var dado in dados)
+
+            foreach (var reportDTO in reportsData)
             {
-                if (string.IsNullOrWhiteSpace(dado.CollaboratorEmail))
+                var (islandId, municipalityId) = await _collaboratorService.GetLocationAsync(reportDTO.CollaboratorId);
+
+                foreach (var detail in reportDTO.SchedulingsDetails)
                 {
-                    throw new BussinessException($"Colaborador {dado.CollaboratorName} não possui e-mail cadastrado.");
+                    if (detail.Status == SchedulingsStatus.CONCLUIDO.ToString() || detail.Status == SchedulingsStatus.CONFIRMADO.ToString())
+                    {
+                        await FillObservationAsync(detail, islandId, municipalityId);
+                    }
+                }
+            }
+            foreach (var reportDTO in reportsData)
+            {
+                if (string.IsNullOrWhiteSpace(reportDTO.CollaboratorEmail))
+                {
+                    _logger.LogError("Colaborador {Name} não possui e-mail cadastrado. Pulando.",
+                        reportDTO.CollaboratorName);
+                    continue;
                 }
 
-                var pdfBytes = _pdfGenerator.Generate(dado);
+                byte[] pdfBytes = await _pdfGenerator.GeneretePdf(reportDTO);
 
-                await _emailSender.SendReport(dado.CollaboratorEmail, pdfBytes, dado.CollaboratorName);
+                /* await _emailSender.SendReport(
+                     reportDTO.CollaboratorEmail,
+                     pdfBytes,
+                     reportDTO.CollaboratorName,
+                     reportDTO.CategoryName
+                 );*/
 
-                _logger.LogInformation("Relatório gerado e enviado com sucesso para: {Nome}", dado.CollaboratorName);
+                _logger.LogInformation(
+                    "Relatório gerado e enviado com sucesso para: {Name} ({Email})",
+                    reportDTO.CollaboratorName,
+                    reportDTO.CollaboratorEmail
+                );
             }
-            _logger.LogInformation("Processo de relatorios semanais finalizado com sucesso.");
 
-        }*/
+            _logger.LogInformation("Processo de relatórios semanais finalizado com sucesso.");
+        }
+
+        private async Task FillObservationAsync(SchedulingsDetailsDTO detail, int? islandId, int? municipalityId)
+        {
+            var observations = new List<string>();
+
+            string holidayNote = await _holidayService.CheckAndGetObservationAsync(detail.Start.Date, municipalityId);
+            if (!string.IsNullOrEmpty(holidayNote))
+            {
+                observations.Add(holidayNote);
+            }
+
+            string tolerancNote = await _toleraceGenerateService.CheckAndGetObservationAsync(detail.Start, detail.End, islandId, municipalityId);
+
+            if (!string.IsNullOrEmpty(tolerancNote))
+            {
+                observations.Add(tolerancNote);
+            }
+            detail.Observations = string.Join(" | ", observations);
+        }
     }
 }

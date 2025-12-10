@@ -5,12 +5,14 @@ using AGENDAMENTOS.BACKEND.DOMAIN.Collaborators;
 using AGENDAMENTOS.BACKEND.APPLICATION.Services;
 using Microsoft.AspNetCore.Authorization;
 using System.Security.Claims;
+using AGENDAMENTOS.BACKEND.DOMAIN.Exceptions;
 
 
 namespace AGENDAMENTOS.BACKEND.API.Controllers
 {
     [ApiController]
     [Route("api/v1/[controller]")]
+   // [Authorize]
     public class CollaboratorController : ControllerBase
     {
         private readonly ICollaboratorService _service;
@@ -107,7 +109,7 @@ namespace AGENDAMENTOS.BACKEND.API.Controllers
         /// <summary>
         /// Altera o código de identificação de um colaborador.
         /// </summary>
-       // [Authorize]
+       
         [HttpPut("{collaboratorId:int}/change-identification-code")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -138,7 +140,28 @@ namespace AGENDAMENTOS.BACKEND.API.Controllers
             return Ok(summary);
         }
 
+        /// <summary>
+        /// Realiza o logout do colaborador, invalidando o token fornecido.
+        /// </summary>
+        [HttpPost("logout")]
+        //[Authorize] 
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        public async Task<ActionResult> Logout()
+        {
+            var authorizationHeader = Request.Headers["Authorization"].ToString();
 
+            if (string.IsNullOrEmpty(authorizationHeader) || !authorizationHeader.StartsWith("Bearer "))
+            {
+                throw new BussinessException("Cabeçalho de autorização inválido ou ausente.");
+            }
+
+            var token = authorizationHeader.Substring("Bearer ".Length).Trim();
+
+            await _service.LogoutAsync(token);
+
+            return Ok("Logout realizado com sucesso.");
+        }
 
     }
 }
