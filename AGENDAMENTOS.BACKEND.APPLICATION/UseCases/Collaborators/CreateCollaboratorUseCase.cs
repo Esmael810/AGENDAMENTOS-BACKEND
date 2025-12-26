@@ -6,7 +6,6 @@ using AGENDAMENTOS.BACKEND.DOMAIN.Exceptions;
 using AGENDAMENTOS.BACKEND.DOMAIN.Repositories;
 
 
-
 namespace AGENDAMENTOS.BACKEND.APPLICATION.UseCases
 {
     public class CreateCollaboratorUseCase
@@ -18,16 +17,16 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.UseCases
             _collaboratorRepository = collaboratorsRepository;
             _categoryRepository = categoryRepository;
         }
-
         public async Task<CollaboratorResponseDTO> ExecuteAsync(CreateCollaboratorDTO collaboratorDTO)
         {
+            collaboratorDTO.IdentificationCode = collaboratorDTO.IdentificationCode.ToUpper();
+
 
             var isDuplicad = await _collaboratorRepository.IsIdentificationCodeUniqueAsync(collaboratorDTO.IdentificationCode);
             if (isDuplicad)
             {
                 throw new BussinessException("Este codigo já esta em uso por um outro colaborador.");
             }
-
 
             var category = await _categoryRepository.GetByIdAsync(collaboratorDTO.CategoryId);
             if (category == null)
@@ -45,7 +44,6 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.UseCases
                 Nif = collaboratorDTO.Nif,
                 MunicipalityId = collaboratorDTO.MunicipalityId,
                 IslandId = collaboratorDTO.IslandId,
-                //IdentificationCode = collaboratorDTO.IdentificationCode
 
             };
             collaborator.UpdateIdentificationCode(collaboratorDTO.IdentificationCode);
@@ -65,8 +63,6 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.UseCases
                 IdentificationCode = collaborator.IdentificationCode
 
             };
-
         }
-
     }
 }

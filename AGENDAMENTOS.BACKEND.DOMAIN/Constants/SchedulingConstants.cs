@@ -9,7 +9,6 @@ namespace AGENDAMENTOS.BACKEND.DOMAIN.Constants
     {
         public const int NightShiftStartHour = 22;
         public const int NightShiftEndHour = 6;
-
         public const int MinimumHoursToUpdate = 24;
         public const int MinimumHoursForCreationScheduling = 0;
     }

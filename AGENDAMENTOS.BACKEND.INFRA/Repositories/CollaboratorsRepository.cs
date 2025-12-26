@@ -3,14 +3,15 @@ using AGENDAMENTOS.BACKEND.INFRA.Database.Contexts;
 using Microsoft.EntityFrameworkCore;
 using AGENDAMENTOS.BACKEND.DOMAIN.Repositories;
 using AGENDAMENTOS.BACKEND.INFRA.Security;
+using AGENDAMENTOS.BACKEND.APPLICATION.Services.Security;
 
 namespace AGENDAMENTOS.BACKEND.INFRA.Repositories
 {
     public class CollaboratorsRepository : ICollaboratorsRepository
     {
         private readonly AgendamentoContext _context;
-        private readonly DataEncryptionService _dataEncryptionService;
-        public CollaboratorsRepository(AgendamentoContext context, DataEncryptionService dataEncryptionService)
+        private readonly IDataEncryptionService _dataEncryptionService;
+        public CollaboratorsRepository(AgendamentoContext context, IDataEncryptionService dataEncryptionService)
         {
             _context = context;
             _dataEncryptionService = dataEncryptionService;

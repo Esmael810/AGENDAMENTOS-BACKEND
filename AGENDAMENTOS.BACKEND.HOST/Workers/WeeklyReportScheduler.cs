@@ -26,11 +26,13 @@ namespace AGENDAMENTOS.BACKEND.HOST.Workers
         }
 
         protected override Task ExecuteAsync(CancellationToken stoppingToken)
-        {
+        {      
             _logger.LogInformation("WeeklyReportScheduler iniciado. Agendando para toda final de semana (Domingo 23:59h).");
             ScheduleNextRun();
             return Task.CompletedTask;
+
         }
+
         private void ScheduleNextRun()
         {
             DateTime now = DateTime.Now;

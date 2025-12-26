@@ -7,11 +7,12 @@ using System.Security.Authentication;
 using System.Text;
 using System.Threading.Tasks;
 using System.Security.Cryptography;
+using AGENDAMENTOS.BACKEND.APPLICATION.Services.Security;
 
 
 namespace AGENDAMENTOS.BACKEND.INFRA.Security
 {
-    public class DataEncryptionService
+    public class DataEncryptionService : IDataEncryptionService
     {
         private readonly
         string _key;
@@ -57,6 +58,7 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Security
 
             var iv = new byte[aes.BlockSize / 8];
             var cipher = new byte[fullCipher.Length - iv.Length];
+            
             Buffer.BlockCopy(fullCipher, 0, iv, 0, iv.Length);
             Buffer.BlockCopy(fullCipher, iv.Length, cipher, 0, cipher.Length);
             aes.IV = iv;

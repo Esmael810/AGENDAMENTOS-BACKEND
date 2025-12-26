@@ -12,6 +12,7 @@ using AGENDAMENTOS.BACKEND.APPLICATION.UseCases.Categories;
 using AGENDAMENTOS.BACKEND.APPLICATION.UseCases.TolerancePoints;
 using AGENDAMENTOS.BACKEND.APPLICATION.UseCases.Finalizes;
 using AGENDAMENTOS.BACKEND.APPLICATION.UseCases.CalculeteRules;
+using AGENDAMENTOS.BACKEND.APPLICATION.Services.Security;
 //using AGENDAMENTOS.BACKEND.APPLICATION.UseCases.Holidays;
 
 namespace AGENDAMENTOS.BACKEND.APPLICATION.DependencyInjection
@@ -32,6 +33,11 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.DependencyInjection
             services.AddScoped<IWeeklyReportService, WeeklyReportService>();
             services.AddScoped<IHolidayService, HolidayService>();
             services.AddScoped<IToleraceGenerateService, ToleraceGenerateService>();
+
+           
+           
+
+
 
 
             // services.AddScoped<IAuthService, AuthService>();

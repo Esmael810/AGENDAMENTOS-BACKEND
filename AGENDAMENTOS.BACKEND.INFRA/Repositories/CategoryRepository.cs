@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using AGENDAMENTOS.BACKEND.APPLICATION.Services.Security;
 using AGENDAMENTOS.BACKEND.DOMAIN.Categories;
 using AGENDAMENTOS.BACKEND.INFRA.Database.Contexts;
 using AGENDAMENTOS.BACKEND.INFRA.Security;
@@ -12,8 +13,8 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Repositories
     public class CategoryRepository : ICategoryRepository
     {
         private readonly AgendamentoContext _context;
-        private readonly DataEncryptionService _dataEncryptionService;
-        public CategoryRepository(AgendamentoContext context, DataEncryptionService dataEncryptionService)
+        private readonly IDataEncryptionService _dataEncryptionService;
+        public CategoryRepository(AgendamentoContext context, IDataEncryptionService dataEncryptionService)
         {
             _context = context;
             _dataEncryptionService = dataEncryptionService;

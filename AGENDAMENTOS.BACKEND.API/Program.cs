@@ -14,6 +14,7 @@ using System.Text;
 using AGENDAMENTOS.BACKEND.INFRA.Security;
 using Microsoft.AspNetCore.Diagnostics;
 using AGENDAMENTOS.BACKEND.API.Middleware;
+using AGENDAMENTOS.BACKEND.APPLICATION.Services.Security;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -77,9 +78,8 @@ builder.Services.AddControllers();
 var connectionString = builder.Configuration.GetConnectionString("AgendamentoConnection")!;
 builder.Services.AddInfrastructure(connectionString).AddApplication();
 
-builder.Services.AddSingleton<DataEncryptionService>(sp =>
+builder.Services.AddSingleton<IDataEncryptionService>(sp =>
 {
-
     var configuration = sp.GetRequiredService<IConfiguration>();
     var key = configuration["Encryption:Key"];
 
