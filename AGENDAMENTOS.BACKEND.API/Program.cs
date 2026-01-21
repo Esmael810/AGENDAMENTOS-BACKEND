@@ -39,8 +39,7 @@ builder.Services.AddAuthentication(options =>
 });
 builder.Services.AddAuthorization();
 
-// Add services to the container.
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
 {
@@ -73,7 +72,7 @@ builder.Services.AddSwaggerGen(c =>
 builder.Services.AddDbContext<AgendamentoContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("AgendamentoConnection")));
 
-builder.Services.AddControllers();
+
 
 var connectionString = builder.Configuration.GetConnectionString("AgendamentoConnection")!;
 builder.Services.AddInfrastructure(connectionString).AddApplication();
@@ -99,10 +98,26 @@ builder.Services.AddControllers()
     });
 
 builder.Services.AddValidatorsFromAssemblyContaining<CreateCollaboratorValidator>();
-builder.Services.AddValidatorsFromAssemblyContaining<CreateCollaboratorValidator>();
+//builder.Services.AddValidatorsFromAssemblyContaining<CreateCollaboratorValidator>();
 builder.Services.AddFluentValidationAutoValidation();
 
+ builder.Services.AddCors(options =>
+ {
+    options.AddPolicy("FrontendPolicy", policy =>
+   {
+        policy
+           .WithOrigins("http://localhost:3000")
+            .AllowAnyHeader()
+            .AllowAnyMethod();
+    });
+});
+
+builder.Services.AddControllers();
+
 var app = builder.Build();
+
+app.UseCors("FrontendPolicy");
+
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

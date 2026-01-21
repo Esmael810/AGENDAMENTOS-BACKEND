@@ -13,6 +13,8 @@ using AGENDAMENTOS.BACKEND.APPLICATION.UseCases.TolerancePoints;
 using AGENDAMENTOS.BACKEND.APPLICATION.UseCases.Finalizes;
 using AGENDAMENTOS.BACKEND.APPLICATION.UseCases.CalculeteRules;
 using AGENDAMENTOS.BACKEND.APPLICATION.Services.Security;
+using AGENDAMENTOS.BACKEND.APPLICATION.UseCases.Municipalities;
+using AGENDAMENTOS.BACKEND.APPLICATION.UseCases.Islands;
 //using AGENDAMENTOS.BACKEND.APPLICATION.UseCases.Holidays;
 
 namespace AGENDAMENTOS.BACKEND.APPLICATION.DependencyInjection
@@ -33,12 +35,8 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.DependencyInjection
             services.AddScoped<IWeeklyReportService, WeeklyReportService>();
             services.AddScoped<IHolidayService, HolidayService>();
             services.AddScoped<IToleraceGenerateService, ToleraceGenerateService>();
-
-           
-           
-
-
-
+            services.AddScoped<IMunicipalityService, MunicipalityService>();
+            services.AddScoped<IIslandService, IslandService>();
 
             // services.AddScoped<IAuthService, AuthService>();
 
@@ -90,6 +88,12 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.DependencyInjection
             services.AddScoped<ChangeIdentificationCodeUseCase>();
             services.AddScoped<IdentifyCollaboratorUseCase>();
             services.AddScoped<IdentificationCodeLogoutUseCase>();
+
+            services.AddScoped<GetAllMunicipalitiesUseCase>();
+
+            services.AddScoped<GetAllIslandsUseCase>();
+
+            services.AddScoped<GetMunicipalitiesByIslandUseCase>();
 
     
             return services;

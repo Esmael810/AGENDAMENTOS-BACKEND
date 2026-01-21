@@ -8,5 +8,7 @@ namespace AGENDAMENTOS.BACKEND.DOMAIN.Municipalities
     public interface IMunicipalityRepository
     {
         Task<Municipality?> GetByIdAsync(int id);
+        Task<List<Municipality>> GetAllAsync();
+        Task<List<Municipality>> GetByIslandIdAsync(int islandId);
     }
 }

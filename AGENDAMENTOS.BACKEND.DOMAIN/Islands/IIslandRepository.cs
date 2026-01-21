@@ -7,6 +7,7 @@ namespace AGENDAMENTOS.BACKEND.DOMAIN.Islands
 {
     public interface IIslandRepository
     {
+        Task<List<Island>> GetAllAsync();
         Task<Island?> GetByIdAsync(int id);
     }
 }

@@ -43,6 +43,7 @@ namespace AGENDAMENTOS.BACKEND.INFRA.DependencyInjection
             services.AddScoped<IMunicipalityRepository, MunicipalityRepository>();
             services.AddScoped<ITokenRepository, NoOpTokenRepository>();
             services.AddScoped<IWeeklyRepository, WeeklyRepository>();
+            
 
 
             services.AddScoped<IPdfGenerator, PdfGenerator>();

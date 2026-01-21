@@ -35,6 +35,7 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Repositories
             .AsNoTracking()
             .Include(c => c.Category)
             .Include(c => c.Municipality)
+            .ThenInclude(m => m.Island)
             .ToListAsync();
 
             foreach (var c in collaborators)
