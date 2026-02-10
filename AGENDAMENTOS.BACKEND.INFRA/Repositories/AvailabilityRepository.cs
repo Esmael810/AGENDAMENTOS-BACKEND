@@ -116,6 +116,17 @@ namespace AGENDAMENTOS.BACKEND.INFRA.Repositories
                 .ToListAsync();
         }
 
+       public async Task<IEnumerable<Availability>> GetAllAsync()
+        {
+            return await _context.Availabilities
+            .Include(a => a.Collaborator)
+            .OrderBy(a => a.Date)
+            .ThenBy(a => a.StartTime)
+            .ToListAsync();
+        }
+
+
+
         /*
                public async Task CancelAsync(int id)
                {

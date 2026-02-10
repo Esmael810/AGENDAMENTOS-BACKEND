@@ -19,8 +19,7 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.Services
         Task<AvailabilityResponseDTO> CancelAsync(int id, bool isAdmin);
 
         Task<IEnumerable<AvailabilityResponseDTO>> GetAvailableByDateAsync(DateTime date, int collaboratorId);
-
-
+        Task<IEnumerable<AvailabilityResponseDTO>> GetAllAsync();
 
     }
 }

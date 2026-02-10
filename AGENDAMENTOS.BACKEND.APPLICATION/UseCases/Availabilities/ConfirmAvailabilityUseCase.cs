@@ -65,10 +65,10 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.UseCases.Availabilities
             //Console.WriteLine($"Now UTC: {DateTime.UtcNow}, Start UTC: {start}, Diff: {(start - DateTime.UtcNow).TotalHours}");
 
 
-            if ((start - DateTime.Now).TotalHours < SchedulingConstants.MinimumHoursForCreationScheduling)
-            {
-                throw new BussinessException($"Só é possivel confirmar agendamento com {SchedulingConstants.MinimumHoursForCreationScheduling} horas de antecedência.");
-            }
+            // if ((start - DateTime.Now).TotalHours < SchedulingConstants.MinimumHoursForCreationScheduling)
+            // {
+            //     throw new BussinessException($"Só é possivel confirmar agendamento com {SchedulingConstants.MinimumHoursForCreationScheduling} horas de antecedência.");
+            // }
 
             bool isCategoryBlockReserved = await _schedulingRepository.ExistsAsync(s =>
                 s.Start < end && s.End > start &&

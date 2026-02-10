@@ -25,6 +25,8 @@ namespace AGENDAMENTOS.BACKEND.DOMAIN.Availabilities
 
         Task<IEnumerable<Availability>> GetConfirmedByCollaboratorAsync(int collaboratorId);
 
+        Task<IEnumerable<Availability>> GetAllAsync();
+
 
 
 

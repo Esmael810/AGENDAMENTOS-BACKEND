@@ -146,5 +146,16 @@ namespace AGENDAMENTOS.BACKEND.API.Controllers
             });
         }
 
+        /// <summary>
+        /// Retorna todas as disponibilidades.
+        /// </summary>
+        /// <returns>Lista de todas as disponibilidades.</returns>
+        [HttpGet]
+        [ProducesResponseType(StatusCodes.Status200OK)] 
+        public async Task<IActionResult> GetAllAsync()
+        {
+            var result = await _service.GetAllAsync();
+            return Ok(result);
+        }
     }
 }

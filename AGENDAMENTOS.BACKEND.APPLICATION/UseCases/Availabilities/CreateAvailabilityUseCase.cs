@@ -1,7 +1,4 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+
 using AGENDAMENTOS.BACKEND.DOMAIN.Availabilities;
 using AGENDAMENTOS.BACKEND.DOMAIN.Repositories;
 using AGENDAMENTOS.BACKEND.DOMAIN.Collaborators;
@@ -27,62 +24,53 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.UseCases.Availabilities
 
             var collaborator = await _collaboratorsRepository.GetByIdAsync(availabilityDTO.CollaboratorId);
             if (collaborator == null)
-            {
                 throw new DomainNotFoundException<Collaborator>(availabilityDTO.CollaboratorId);
-            }
 
-            const int MAX_PEDING = 5;
 
-            var pedingCounter = await _availabilityRepository.CountPedingAvailabilityByCollaborator(availabilityDTO.CollaboratorId);
-
-            if(pedingCounter >= MAX_PEDING)
-            {
+            const int MAX_PENDING = 5;
+            var pendingCounter = await _availabilityRepository.CountPedingAvailabilityByCollaborator(availabilityDTO.CollaboratorId);
+            if (pendingCounter >= MAX_PENDING)
                 throw new BussinessException("Limite de Disponibilidades Pendentes atingida.");
-            }
 
-            var startDateTime = availabilityDTO.Date.Add(availabilityDTO.StartTime);
-            
-            if ((startDateTime - DateTime.UtcNow).TotalHours < SchedulingConstants.MinimumHoursForCreationScheduling)
-            {
-                throw new BussinessException($"Disponibilidade deve ser marcada com {SchedulingConstants.MinimumHoursForCreationScheduling} horas de antecidencia.");
-            }
 
-            DateTime endDateTime = availabilityDTO.Date.Add(availabilityDTO.EndTime);
+            DateTime startDateTime = availabilityDTO.Date.Add(availabilityDTO.StartTime!.Value);
+            DateTime endDateTime = availabilityDTO.Date.Add(availabilityDTO.EndTime!.Value);
+
 
             if (endDateTime <= startDateTime)
-            {
                 endDateTime = endDateTime.AddDays(1);
-            }
+
+
+            if ((startDateTime - DateTime.Now).TotalHours < SchedulingConstants.MinimumHoursForCreationScheduling)
+                throw new BussinessException(
+                   $"Disponibilidade deve ser marcada com {SchedulingConstants.MinimumHoursForCreationScheduling} horas de  antecedência."
+                );
 
             var duration = endDateTime - startDateTime;
-
             if (duration.TotalHours <= 0)
-            {
                 throw new BussinessException("A Duração do Agendamento deve ser maior que Zero.");
-            }
 
             const int MAX_HOURS = 8;
-             if(duration.TotalHours > MAX_HOURS)
-            {
-                throw new BussinessException("Duração de Disponnibilidade Invalida.");
-            }
+            if (duration.TotalHours > MAX_HOURS)
+                throw new BussinessException("Duração de Disponibilidade inválida.");
 
-          
-            var periodOfTime = DateTime.Today.Add(availabilityDTO.StartTime);
 
+            var periodOfTime = startDateTime;
             var description = TurnoHelper.DetermineShift(periodOfTime);
 
 
             var availability = new Availability(
                 availabilityDTO.CollaboratorId,
-                availabilityDTO.Date.Date,
-                availabilityDTO.StartTime,
-                availabilityDTO.EndTime
+                startDateTime.Date,
+                startDateTime.TimeOfDay,
+                endDateTime.TimeOfDay
             );
 
             availability.Description = description;
-            
+
+
             var created = await _availabilityRepository.AddAsync(availability);
+
 
             return new AvailabilityResponseDTO
             {

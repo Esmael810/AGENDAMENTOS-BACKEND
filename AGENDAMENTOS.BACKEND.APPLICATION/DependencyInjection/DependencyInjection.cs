@@ -69,6 +69,7 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.DependencyInjection
             services.AddScoped<CancelSchedulingUseCase>();
             services.AddScoped<ConfirmAvailabilityUseCase>();
             services.AddScoped<CancelAvailabilityUseCase>();
+            services.AddScoped<GetAllAvailabilityUseCase>();
 
             services.AddScoped<GetAvailablesByDateUSeCase>();
 

@@ -9,7 +9,7 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.UseCases.Availabilities
     {
         public int CollaboratorId { get; set; }
         public DateTime Date { get; set; }
-        public TimeSpan StartTime { get; set; }
-        public TimeSpan EndTime { get; set; }
+        public TimeSpan? StartTime { get; set; }
+        public TimeSpan? EndTime { get; set; }
     }
 }

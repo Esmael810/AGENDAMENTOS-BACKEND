@@ -17,7 +17,11 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.Services
         private readonly CancelAvailabilityUseCase _cancelUseCase;
         private readonly GetAvailablesByDateUSeCase _getAvailableSlotsByDateUseCase;
 
-        public AvailabilityService(CreateAvailabilityUseCase createUseCase, UpdateAvailabilityUseCase updateUseCase, GetAvailabilitiesByCollaboratorUseCase getByCollaboratorUseCase, DeleteAvailabilityUseCase deleteUseCase, ConfirmAvailabilityUseCase confirmUseCase, CancelAvailabilityUseCase cancelUseCase, GetAvailablesByDateUSeCase getAvailableSlotsByDateUseCase)
+        private readonly GetAllAvailabilityUseCase _getAllAvailabilityUseCase;
+
+
+
+        public AvailabilityService(CreateAvailabilityUseCase createUseCase, UpdateAvailabilityUseCase updateUseCase, GetAvailabilitiesByCollaboratorUseCase getByCollaboratorUseCase, DeleteAvailabilityUseCase deleteUseCase, ConfirmAvailabilityUseCase confirmUseCase, CancelAvailabilityUseCase cancelUseCase, GetAvailablesByDateUSeCase getAvailableSlotsByDateUseCase, GetAllAvailabilityUseCase getAllAvailabilityUseCase)
         {
             _createUseCase = createUseCase;
             _updateUseCase = updateUseCase;
@@ -26,6 +30,7 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.Services
             _confirmUseCase = confirmUseCase;
             _cancelUseCase = cancelUseCase;
             _getAvailableSlotsByDateUseCase = getAvailableSlotsByDateUseCase;
+            _getAllAvailabilityUseCase = getAllAvailabilityUseCase;
         }
 
         public Task<AvailabilityResponseDTO> CreateAsync(CreateAvailabilityDTO createAvailabilityDTO)
@@ -60,8 +65,13 @@ namespace AGENDAMENTOS.BACKEND.APPLICATION.Services
 
         public Task<IEnumerable<AvailabilityResponseDTO>> GetAvailableByDateAsync(DateTime date, int collaboratorId)
         {
-        
+
             return _getAvailableSlotsByDateUseCase.ExecuteAsync(date, collaboratorId);
+        }
+        
+        public Task<IEnumerable<AvailabilityResponseDTO>> GetAllAsync()
+        {
+            return _getAllAvailabilityUseCase.ExecuteAsync();
         }
     }
 }
